@@ -1,0 +1,181 @@
+# AI usage log
+
+Every prompt given to an AI tool while building Notice 101, in order, word for word,
+with a one-line note on what came out of it and what I checked or changed by hand.
+
+Tool: Claude Code (model: Claude Opus 5.5).
+
+---
+
+### 1 — 2026-12-09 · Plan and project structure
+
+> '/Users/zicore/zicore-attendance-app/Assessment Brief.pdf' eita amake diche ek compny thake name
+> tar 10 minintue school akhon amake ekta priject folder tar por stugture kore dau ei khne je vabe
+> bolche tar .md file banabe tar por ami bole kaj start korbe age plan koro tar por kaj start koro
+> setp by setp are unerstand?
+
+(Bangla, in Latin letters: "A company, 10 Minute School, gave me this. Make me a project folder,
+then the structure as it says, make the .md files, and start the work when I say. Plan first, then
+work step by step.")
+
+**Result:** folder structure under `lib/`, `assets/`, `docs/`, `test/`; `docs/BRIEF.md`,
+`docs/PLAN.md`, this log, a README outline and `CLAUDE.md`. No code yet.
+
+---
+
+### 2 — 2026-12-09 · Hand over to the project's own session
+
+> sono aita alada project so alada kore korba age project create koro tar por amr oi project jaia
+> tumke baki kaj korte bolbo apadoro tumi save kore rakho akhon ja korte bolcho oita oi project e
+> jaia korbo bojhte parcho?
+
+("This is a separate project, so keep it separate: create the project first, then I'll go into it
+and ask you for the rest. For now save everything; what you proposed we'll do inside that project.")
+
+**Result:** the brief PDF copied into `docs/`; `CLAUDE.md` now says where the work stands and what
+is next, so a new session in this folder starts from there.
+
+---
+
+### 3 — 2026-12-09 · GitHub repository name
+
+> amr github e repository ki name deua jai
+
+("What name can I give my GitHub repository?")
+
+**Result:** suggested `notice-101` (matches the project folder and app name); no repo created.
+
+---
+
+### 4 — 2026-12-09 · A more meaningful repository name
+
+> notice-101 nam ta kmn dekhai meaning full name dau app er conner case cinta kore
+
+("notice-101 looks odd; give a meaningful name, thinking about the app's corner cases.")
+
+**Result:** suggested names built on what the app does (optimistic read state with rollback,
+offline-safe, bilingual); recommended `notice-board-optimistic`. No repo created.
+
+---
+
+### 5 — 2026-12-09 · Create the repository
+
+> optimistic-notice-board nam ta thik ache, repo create koro
+
+("The name optimistic-notice-board is fine, create the repo.")
+
+**Result:** the GitHub CLI (`gh`) isn't installed on this machine, so the repo couldn't be created
+yet; asked whether to install it or create the repo on github.com, and whether it should be public.
+
+---
+
+### 6 — 2026-12-09 · I do git myself
+
+> ami manunaly commit korbo push korbo tumi just amake guide korba tumi korba nah
+
+("I'll commit and push by hand; you only guide me, don't do it yourself.")
+
+**Result:** Claude no longer runs git commit/push or creates the GitHub repo; it gives the commands
+for me to run. Noted in `CLAUDE.md`.
+
+---
+
+### 7 — 2026-12-09 · Where is the login code?
+
+> (pasted the GitHub "Authorize your device" page: "Enter the code displayed in the app or on the
+> device you're signing in to.")
+> eita koi pabo code
+
+("Where do I get this code?")
+
+**Result:** explained that `gh auth login` prints the code in the terminal, and that the command
+must still be running while the code is entered.
+
+---
+
+### 8 — 2026-12-09 · Where is the login code? (again)
+
+> (pasted the GitHub "Authorize your device" page again)
+> ei khne je code ta dite hobe kkoi pabo guide koro
+
+("Where do I find the code to enter here? Guide me.")
+
+**Result:** pointed to the code in the `gh auth login` output line "One-time code (…) copied to
+clipboard"; the login was still waiting in the background, so the code was still valid.
+
+---
+
+### 9 — 2026-12-09 · Repository created
+
+> https://github.com/jubayed004/optimistic-notice-board
+
+**Result:** checked the repo (public, empty) and the local git remote; next is Step 1 when I say.
+
+---
+
+### 10 — 2026-12-09 · Why I commit myself
+
+> ami nije commit korbo karon tumi commit korle dekhai je commit by anthopic ba claude aita to
+> dekhle amake nagative dekhabe tai nah?
+
+("I'll commit myself, because if you commit it shows 'commit by Anthropic/Claude', and that would
+look negative for me, right?")
+
+**Result:** explained that AI use is already disclosed by this log (the brief asks for it), so the
+commit author isn't what reviewers judge; what matters is that I review and understand every change.
+
+---
+
+### 11 — 2026-12-09 · How should I work?
+
+> software engineer ta asole kivabe kaj kore age ki kore tar por ki kore tumi to jano tara asole ki
+> caiche amake bolo amr asoile kivabe kaj kora uchit tumi bole mone koro ?
+
+("How does a software engineer actually work — what first, what next? What are they really looking
+for, and how do you think I should work?")
+
+**Result:** advice only: the usual engineering loop, what the reviewers of this brief are likely
+checking, and a per-step routine for me (read the diff, run it, ask why, then commit).
+
+---
+
+### 12 — 2026-12-09 · Commit now or after the work?
+
+> ahe amr commit kore nei tar por baki kaj kore naki age kaj kore tar por korbo?
+
+("Should I commit first and then do the rest, or work first and commit after?")
+
+**Result:** recommended a first commit now (the `flutter create` scaffold plus the plan docs) as a
+clean baseline, then one commit per plan step; gave the commands for me to run.
+
+---
+
+### 13 — 2026-12-09 · git status
+
+> git status
+
+**Result:** Claude ran `git status` (read-only): nothing staged yet, no remote yet, the brief PDF
+not yet ignored; `.idea/` and `*.iml` correctly left out.
+
+---
+
+### 14 — 2026-12-09 · Where do I run the commands?
+
+> kothai calabo
+
+("Where do I run it?")
+
+**Result:** explained: in the Claude Code prompt with a leading `!`, or in the macOS Terminal
+without the `!`.
+
+---
+
+### 15 — 2026-12-09 · Running it here
+
+> ok ekhanei ! diye chalacchi
+
+("OK, I'm running it here with !")
+
+**Result:** waited for the output to check the staged files.
+
+---
