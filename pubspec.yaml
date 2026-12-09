@@ -1,5 +1,5 @@
 name: notice_101
-description: "A new Flutter project."
+description: "Notice 101: a school notice board with optimistic mark-as-read, in English and Bangla."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.10.3
+  sdk: ^3.14.2
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -33,7 +33,16 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  go_router: ^18.2.0
+  dio: ^5.11.1
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  easy_localization: ^3.0.8
+  shared_preferences: ^2.5.6
+  connectivity_plus: ^7.3.2
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:
@@ -45,11 +54,11 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
+  build_runner: ^2.17.1
+  riverpod_generator: ^4.0.10
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
+  mocktail: ^1.0.5
 flutter:
 
   # The following line ensures that the Material Icons font is

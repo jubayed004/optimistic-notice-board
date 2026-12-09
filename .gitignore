@@ -44,3 +44,12 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 docs/Assessment Brief.pdf
+
+# Widget Preview related
+.widget_preview/
+
+# FVM (the SDK link; .fvmrc pins the version)
+.fvm/
+
+# VS Code (FVM writes the local SDK path here)
+.vscode/

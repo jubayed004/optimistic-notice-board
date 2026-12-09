@@ -179,3 +179,44 @@ without the `!`.
 **Result:** waited for the output to check the staged files.
 
 ---
+
+### 16 — 2026-12-09 · GitHub says the email is in use
+
+> Error adding jubayed.zicore@gmail.com: email is already in use eita dekhai
+
+("GitHub shows this when I add the email.")
+
+**Result:** the address belongs to another GitHub account; suggested setting this repo's author to
+the `jubayed004` noreply address and amending the unpushed first commit.
+
+---
+
+### 17 — 2026-12-09 · What now?
+
+> akhon ki korbo bolo
+
+("Tell me what to do now.")
+
+**Result:** checked the commit author and push state, gave the next command.
+
+---
+
+### 18 — 2026-12-09 · Start Step 1
+
+> plan e ja ache tai thik, Step 1 shuru koro
+
+("What's in the plan is fine, start Step 1.")
+
+**Result:** Q1–Q4 settled as proposed in `PLAN.md` § 0; Step 1 (project setup) carried out.
+
+---
+
+### 19 — 2026-12-09 · Commit it
+
+> commit koro
+
+("Commit it.")
+
+**Result:** Claude asked first, since I had said earlier that I commit myself.
+
+---

@@ -5,10 +5,12 @@ Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.m
 
 ## Where we are (2026-12-09)
 
-- Done: `flutter create` (3.38.4), folder structure (`.gitkeep` placeholders), BRIEF / PLAN / AI_PROMPTS / README outline.
-- Not done: no git repo yet, no packages, no code. Plan Step 1 is next — only when the user says.
-- Waiting on the user: the four open points in `PLAN.md` § 0 (Flutter 3.50.2 via FVM, 5 s default delay,
-  full date-time in `published_at`, system font for Bangla). Ask about them before Step 1 if still unanswered.
+- Done: Step 1 — Flutter **3.50.2 pinned with FVM** (`.fvmrc`; run `fvm flutter …`), packages added,
+  lints incl. `riverpod_lint` (analysis_options `plugins:`), app boots to an empty screen.
+  3.50.2 deprecates `package:flutter/material.dart`: import `package:material_ui/material_ui.dart`.
+- Git: first commit `eddda91` (scaffold + docs) pushed to `origin/main`, author `jubayed004`.
+- Next: Step 2 (theme, localization, router) — only when the user says.
+- `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.
 
 ## Working rules

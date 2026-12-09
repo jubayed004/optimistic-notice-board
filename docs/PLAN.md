@@ -108,7 +108,7 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
 
 ## 3. Steps
 
-### ☐ Step 1 — Project setup
+### ☑ Step 1 — Project setup
 - Settle Q1–Q4. Pin Flutter with FVM, `git init`, sensible `.gitignore` (keep `.idea` out).
 - Add packages; `analysis_options.yaml` (flutter_lints + `riverpod_lint`/`custom_lint` if it fits).
 - Folder structure (already laid out), `build_runner` runs clean, app boots to an empty screen.
