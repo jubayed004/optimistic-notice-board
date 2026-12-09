@@ -217,6 +217,31 @@ the `jubayed004` noreply address and amending the unpushed first commit.
 
 ("Commit it.")
 
-**Result:** Claude asked first, since I had said earlier that I commit myself.
+**Result:** Claude asked first (I had said I commit myself); I declined and ran the commit and
+push myself: `2b48208`.
+
+---
+
+### 20 — 2026-12-09 · Why the .gitkeep files?
+
+> '/Users/zicore/notice_101/test/features/notices/.gitkeep'ei golo kno rakhcho ei golo deleted korle
+> ki somosa?
+
+("Why did you keep these .gitkeep files? What's the problem if I delete them?")
+
+**Result:** explained they only keep empty folders in git; each one goes away when its folder gets a
+real file.
+
+---
+
+### 21 — 2026-12-09 · Start Step 2, explain first
+
+> ok thik ache, Step 2 shuru koro jai korba amke l10 onojai bojhaia tar por korba tumi to bojhte
+> parcho aita kno bolchi right ?
+
+("OK, start Step 2. Whatever you do, explain it to me simply first, then do it. You understand why
+I'm asking, right?")
+
+**Result:** Claude explained Step 2 in plain words (what each piece is and why), then built it.
 
 ---

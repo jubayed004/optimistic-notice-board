@@ -114,7 +114,7 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
 - Folder structure (already laid out), `build_runner` runs clean, app boots to an empty screen.
 - **Commit:** `chore: set up Flutter project, packages and feature-first structure`
 
-### ☐ Step 2 — Theme, localization and app shell
+### ☑ Step 2 — Theme, localization and app shell
 - `AppColors`, `AppSpacing`, `AppTheme` (light + dark).
 - `easy_localization` with `en.json` / `bn.json` (every string the screens need), language + theme toggles.
 - `go_router` with the single `/` route, `MaterialApp.router`.

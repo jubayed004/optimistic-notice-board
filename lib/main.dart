@@ -1,19 +1,22 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Step 1 only boots an empty screen. Theme, localization and the router come in Step 2.
-void main() {
-  runApp(const ProviderScope(child: NoticeApp()));
-}
+import 'app/app.dart';
+import 'app/app_locales.dart';
 
-class NoticeApp extends StatelessWidget {
-  const NoticeApp({super.key});
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(),
-    );
-  }
+  runApp(
+    ProviderScope(
+      child: EasyLocalization(
+        supportedLocales: AppLocales.supported,
+        path: AppLocales.translationsPath,
+        fallbackLocale: AppLocales.en,
+        child: const NoticeApp(),
+      ),
+    ),
+  );
 }

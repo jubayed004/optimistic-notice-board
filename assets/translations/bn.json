@@ -1,0 +1,51 @@
+{
+  "app": {
+    "title": "নোটিশ"
+  },
+  "settings": {
+    "switchLanguage": "ইংরেজিতে দেখো",
+    "switchToDark": "ডার্ক মোডে যাও",
+    "switchToLight": "লাইট মোডে যাও"
+  },
+  "notices": {
+    "markAllRead": "সব পড়া হয়েছে",
+    "unreadCount": "{}টি অপঠিত",
+    "newLabel": "নতুন",
+    "unread": "অপঠিত",
+    "read": "পঠিত"
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "অপঠিত",
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "time": {
+    "justNow": "এইমাত্র",
+    "minutesAgo": "{} মিনিট আগে",
+    "hoursAgo": "{} ঘণ্টা আগে",
+    "yesterday": "গতকাল"
+  },
+  "states": {
+    "emptyTitle": "এখনো কোনো নোটিশ নেই",
+    "emptyBody": "তোমার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caughtUpTitle": "সব নোটিশ পড়া শেষ",
+    "caughtUpBody": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই",
+    "errorTitle": "নোটিশ লোড করা যায়নি",
+    "errorBody": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।",
+    "retry": "আবার চেষ্টা করো"
+  },
+  "feedback": {
+    "markReadFailed": "পড়া হয়েছে চিহ্নিত করা যায়নি",
+    "markAllReadFailed": "সব পড়া হয়েছে চিহ্নিত করা যায়নি",
+    "retry": "আবার চেষ্টা"
+  },
+  "debug": {
+    "title": "ডিবাগ সুইচ",
+    "failNextLoad": "পরের লোড একবার ব্যর্থ হবে",
+    "failNextSave": "পরের সেভ একবার ব্যর্থ হবে",
+    "emptyResponse": "খালি রেসপন্স",
+    "slowNetwork": "ধীর নেটওয়ার্ক (৫ সেকেন্ড দেরি)"
+  }
+}

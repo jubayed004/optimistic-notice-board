@@ -1,0 +1,51 @@
+{
+  "app": {
+    "title": "Notices"
+  },
+  "settings": {
+    "switchLanguage": "Show in Bangla",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  },
+  "notices": {
+    "markAllRead": "Mark all read",
+    "unreadCount": "{} unread",
+    "newLabel": "New",
+    "unread": "Unread",
+    "read": "Read"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{} min ago",
+    "hoursAgo": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "states": {
+    "emptyTitle": "No notices yet",
+    "emptyBody": "New notices from your school show up here",
+    "caughtUpTitle": "You're all caught up",
+    "caughtUpBody": "No unread notices right now",
+    "errorTitle": "Couldn't load notices",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Retry"
+  },
+  "feedback": {
+    "markReadFailed": "Couldn't mark as read",
+    "markAllReadFailed": "Couldn't mark all as read",
+    "retry": "RETRY"
+  },
+  "debug": {
+    "title": "Debug switches",
+    "failNextLoad": "Fail the next load once",
+    "failNextSave": "Fail the next save once",
+    "emptyResponse": "Empty response",
+    "slowNetwork": "Slow network (5 s delay)"
+  }
+}
