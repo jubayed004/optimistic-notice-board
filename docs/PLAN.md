@@ -135,11 +135,17 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
 - Unit tests: repository merge, read-all count, one-shot failures.
 - **Commit:** `feat(notices): mock API via Dio interceptor, DTOs and repository with local read state`
 
-### ☐ Step 5 — Controller (state + optimistic logic)
+### ☑ Step 5 — Controller (state + optimistic logic)
 - `NoticesController` (`@riverpod` AsyncNotifier): load, refresh, `markRead(id)`, `markAllRead()`,
   rollback, pending guard; providers for filter, expanded id, unread count, visible list.
 - Unit tests: optimistic → success, optimistic → failure rolls back, double tap sends one call,
   mark-all rollback.
+- *As built:* `NoticesState` keeps the server-confirmed list plus an optimistic layer
+  (`savingIds`, `savingAll`); a failed save just drops its own entry, so a rollback never undoes
+  another change. Save methods return `Failure?` for the snackbar. `retry: _noRetry` (Riverpod 3
+  would auto-retry a failed load). `NoticesViewController` holds filter, expanded id and the
+  "kept" ids of the Unread chip; `unreadCountProvider`, `visibleNoticesProvider` derive from both.
+  A failed pull-to-refresh keeps the list and returns the failure (Step 6: snackbar).
 - **Commit:** `feat(notices): controller with optimistic mark-read, rollback and double-tap guard`
 
 ### ☐ Step 6 — Notices screen and the three states

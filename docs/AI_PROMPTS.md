@@ -291,3 +291,27 @@ itself: each file, the key lines, and why they are written that way.
 ("Let's start Step 4 now.")
 
 ---
+
+### 26 — 2026-12-10 · Start Step 5
+
+> setp 5 shuru koro
+
+("Start Step 5.")
+
+---
+
+### 27 — 2026-12-10 · Run flutter analyze
+
+> flutter analyze
+
+("Run flutter analyze.")
+
+---
+
+### 28 — 2026-12-10 · Start Step 6
+
+> step 6 shuru koro
+
+("Start Step 6.")
+
+---

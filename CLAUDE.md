@@ -14,13 +14,16 @@ Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.m
 - Done: Step 3 (`dadd822`) — `Notice`, `LocalizedText` (en+bn, `of(code)`),
   `NoticeCategory`, `NoticeFeed` (server_time + list), `Failure` enum (implements Exception,
   repository throws only it), `NoticeRepository` (getNotices / markAsRead / markAllAsRead).
-- Done (not yet committed by the user): Step 4 — `assets/mock/notices.json` (12; `published_at` time
+- Done: Step 4 (`4d29d1a`) — `assets/mock/notices.json` (12; `published_at` time
   + `days_ago`, MockServer makes full UTC dates), `DebugSwitches` (ChangeNotifier, one-shot fails,
   delay 5 s / 0.5 s, empty), `MockNoticeInterceptor`, `dioProvider`, DTOs, data sources,
   `NoticeRepositoryImpl` (read = server || phone; saves after success; `_guard` → `Failure`).
   `noticeRepositoryProvider` lives in domain, bound in `lib/app/app_overrides.dart`.
   Riverpod 3: `Override` comes from `package:flutter_riverpod/misc.dart`.
-- Next: Step 5 (controller) — only when the user says.
+- Done (not yet committed by the user): Step 5 — `NoticesController` (confirmed list + optimistic
+  `savingIds`/`savingAll`, methods return `Failure?`, `retry: _noRetry`), `NoticesViewController`
+  (filter, expandedId, keptIds), `unreadCountProvider`, `visibleNoticesProvider`.
+- Next: Step 6 (screen + states) — only when the user says.
 - `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.
 

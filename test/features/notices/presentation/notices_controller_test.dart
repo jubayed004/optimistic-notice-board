@@ -1,0 +1,241 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:notice_101/features/notices/domain/failures/failure.dart';
+import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
+import 'package:notice_101/features/notices/presentation/controllers/notices_controller.dart';
+import 'package:notice_101/features/notices/presentation/controllers/notices_view_controller.dart';
+
+import 'fake_notice_repository.dart';
+
+void main() {
+  late FakeNoticeRepository repository;
+  late ProviderContainer container;
+
+  NoticesController controller() =>
+      container.read(noticesControllerProvider.notifier);
+  NoticesViewController view() =>
+      container.read(noticesViewControllerProvider.notifier);
+  int unread() => container.read(unreadCountProvider);
+  bool isReadOnScreen(String id) => container
+      .read(noticesControllerProvider)
+      .requireValue
+      .shown
+      .singleWhere((notice) => notice.id == id)
+      .isRead;
+  List<String> visibleIds() => container
+      .read(visibleNoticesProvider)
+      .map((notice) => notice.id)
+      .toList();
+
+  /// Lets the microtasks run (a finished save updates the state on the next one).
+  Future<void> flush() => Future<void>.delayed(Duration.zero);
+
+  setUp(() async {
+    repository = FakeNoticeRepository([
+      testNotice('a'),
+      testNotice('b'),
+      testNotice('c', isRead: true),
+    ]);
+    container = ProviderContainer.test(
+      overrides: [noticeRepositoryProvider.overrideWithValue(repository)],
+    );
+    // Keep the auto-dispose providers alive, as the screen would.
+    container.listen(visibleNoticesProvider, (_, _) {});
+    container.listen(unreadCountProvider, (_, _) {});
+    await container.read(noticesControllerProvider.future);
+  });
+
+  group('load', () {
+    test('loads the notices and counts the unread ones', () {
+      expect(visibleIds(), ['a', 'b', 'c']);
+      expect(unread(), 2);
+    });
+
+    test(
+      'a failed load stays an error (no automatic retry) until Retry',
+      () async {
+        repository.failNextLoad = Failure.network;
+        container.invalidate(noticesControllerProvider);
+        await expectLater(
+          container.read(noticesControllerProvider.future),
+          throwsA(Failure.network),
+        );
+
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        expect(
+          container.read(noticesControllerProvider).error,
+          Failure.network,
+        );
+        expect(repository.loadCalls, 2);
+
+        await controller().retry();
+        expect(container.read(noticesControllerProvider).hasValue, isTrue);
+      },
+    );
+
+    test('a failed refresh keeps the list and returns the failure', () async {
+      repository.failNextLoad = Failure.network;
+
+      expect(await controller().refresh(), Failure.network);
+      expect(visibleIds(), ['a', 'b', 'c']);
+    });
+  });
+
+  group('markRead', () {
+    test('shows read at once, before the server answers', () async {
+      final save = controller().markRead('a');
+
+      expect(isReadOnScreen('a'), isTrue);
+      expect(unread(), 1);
+
+      repository.succeed();
+      expect(await save, isNull);
+      expect(isReadOnScreen('a'), isTrue);
+      expect(
+        container.read(noticesControllerProvider).requireValue.savingIds,
+        isEmpty,
+      );
+    });
+
+    test('rolls back when the save fails', () async {
+      final save = controller().markRead('a');
+      expect(unread(), 1);
+
+      repository.fail();
+
+      expect(await save, Failure.server);
+      expect(isReadOnScreen('a'), isFalse);
+      expect(unread(), 2);
+    });
+
+    test('a double tap sends one save', () async {
+      final first = controller().markRead('a');
+      final second = controller().markRead('a');
+
+      expect(await second, isNull);
+      expect(repository.saveCalls, ['a']);
+      repository.succeed();
+      await first;
+    });
+
+    test('a notice that is already read sends nothing', () async {
+      expect(await controller().markRead('c'), isNull);
+      expect(repository.saveCalls, isEmpty);
+    });
+  });
+
+  group('markAllRead', () {
+    test('shows all read at once, and rolls back on failure', () async {
+      final save = controller().markAllRead();
+      expect(unread(), 0);
+
+      repository.fail();
+
+      expect(await save, Failure.server);
+      expect(unread(), 2);
+    });
+
+    test('a rollback undoes only its own change', () async {
+      // "a" is saved successfully while "mark all" is still running …
+      final markA = controller().markRead('a');
+      final markAll = controller().markAllRead();
+      repository.succeed();
+      await markA;
+
+      // … then "mark all" fails: only "b" goes back to unread.
+      repository.fail();
+      await markAll;
+
+      expect(isReadOnScreen('a'), isTrue);
+      expect(isReadOnScreen('b'), isFalse);
+    });
+
+    test(
+      'a failed single save under a successful "mark all" stays read',
+      () async {
+        final markA = controller().markRead('a');
+        final markAll = controller().markAllRead();
+
+        repository.fail();
+        await markA;
+        expect(
+          isReadOnScreen('a'),
+          isTrue,
+          reason: '"mark all" is still saving',
+        );
+
+        repository.succeed();
+        await markAll;
+        expect(isReadOnScreen('a'), isTrue);
+        expect(unread(), 0);
+      },
+    );
+
+    test('a second tap while it runs sends nothing', () async {
+      final first = controller().markAllRead();
+      expect(await controller().markAllRead(), isNull);
+      expect(repository.markAllCalls, 1);
+      repository.succeed();
+      await first;
+    });
+  });
+
+  group('view', () {
+    test(
+      'opening a card expands it and marks it read; tapping again closes it',
+      () async {
+        final open = view().toggle('a');
+        expect(container.read(noticesViewControllerProvider).expandedId, 'a');
+        expect(unread(), 1);
+        repository.succeed();
+        await open;
+
+        await view().toggle('a');
+        expect(
+          container.read(noticesViewControllerProvider).expandedId,
+          isNull,
+        );
+        expect(repository.saveCalls, ['a']);
+      },
+    );
+
+    test('only one card is open at a time', () async {
+      final openA = view().toggle('a');
+      final openB = view().toggle('b');
+
+      expect(container.read(noticesViewControllerProvider).expandedId, 'b');
+      repository
+        ..succeed()
+        ..succeed();
+      await Future.wait([openA, openB]);
+    });
+
+    test('Unread keeps a just-opened card until the chip changes', () async {
+      view().selectFilter(NoticeFilter.unread);
+      expect(visibleIds(), ['a', 'b']);
+
+      final open = view().toggle('a');
+      repository.succeed();
+      await open;
+      await flush();
+      expect(visibleIds(), ['a', 'b']);
+
+      view().selectFilter(NoticeFilter.all);
+      view().selectFilter(NoticeFilter.unread);
+      expect(visibleIds(), ['b']);
+    });
+
+    test('mark all read empties the Unread list', () async {
+      view().selectFilter(NoticeFilter.unread);
+      final open = view().toggle('a');
+      repository.succeed();
+      await open;
+
+      final markAll = view().markAllRead();
+      repository.succeed();
+      await markAll;
+
+      expect(visibleIds(), isEmpty);
+    });
+  });
+}

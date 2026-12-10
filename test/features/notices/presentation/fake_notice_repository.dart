@@ -1,0 +1,71 @@
+import 'dart:async';
+
+import 'package:notice_101/features/notices/domain/entities/localized_text.dart';
+import 'package:notice_101/features/notices/domain/entities/notice.dart';
+import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
+import 'package:notice_101/features/notices/domain/entities/notice_feed.dart';
+import 'package:notice_101/features/notices/domain/failures/failure.dart';
+import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
+
+Notice testNotice(String id, {bool isRead = false}) => Notice(
+  id: id,
+  category: NoticeCategory.general,
+  title: LocalizedText(en: 'Title $id', bn: 'শিরোনাম $id'),
+  body: LocalizedText(en: 'Body $id', bn: 'বিবরণ $id'),
+  publishedAt: DateTime.utc(2026, 12, 10),
+  isRead: isRead,
+);
+
+/// A repository the test drives by hand: every save waits until the test answers it with
+/// [succeed] or [fail], so the test can look at the screen state "while the save is running".
+class FakeNoticeRepository implements NoticeRepository {
+  FakeNoticeRepository(this.notices);
+
+  List<Notice> notices;
+
+  /// The next load throws this, once.
+  Failure? failNextLoad;
+
+  int loadCalls = 0;
+  final List<String> saveCalls = [];
+  int markAllCalls = 0;
+  final List<Completer<void>> _saves = [];
+
+  @override
+  Future<NoticeFeed> getNotices() async {
+    loadCalls++;
+    final failure = failNextLoad;
+    failNextLoad = null;
+    if (failure != null) throw failure;
+    return NoticeFeed(
+      serverTime: DateTime.utc(2026, 12, 10, 12),
+      notices: notices,
+    );
+  }
+
+  @override
+  Future<void> markAsRead(String id) {
+    saveCalls.add(id);
+    return _wait();
+  }
+
+  @override
+  Future<int> markAllAsRead() async {
+    markAllCalls++;
+    await _wait();
+    return notices.where((notice) => !notice.isRead).length;
+  }
+
+  /// Answers the oldest running save with success.
+  void succeed() => _saves.removeAt(0).complete();
+
+  /// Answers the oldest running save with [failure].
+  void fail([Failure failure = Failure.server]) =>
+      _saves.removeAt(0).completeError(failure);
+
+  Future<void> _wait() {
+    final completer = Completer<void>();
+    _saves.add(completer);
+    return completer.future;
+  }
+}
