@@ -304,4 +304,19 @@ void main() {
     expect(find.text('Debug switches'), findsOneWidget);
     expect(find.text('Fail the next save once'), findsOneWidget);
   });
+
+  testWidgets('"Fail the next load" + Reload shows the error view', (
+    tester,
+  ) async {
+    await pumpApp(tester, repository: repository);
+    await tester.longPress(find.text('Notices'));
+    await tester.pumpAndSettle();
+
+    // The switches drive the mock API; this test's fake repository fails the load itself.
+    repository.failNextLoad = Failure.server;
+    await tester.tap(find.text('Reload from scratch'));
+    await tester.pumpAndSettle();
+
+    expect(find.text("Couldn't load notices"), findsOneWidget);
+  });
 }

@@ -186,12 +186,17 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
   "Attachment: …" and get a "Copy link" action.
 - **Commit(s):** `feat(notices): category filter`, `feat(notices): swipe to toggle read with undo`, …
 
-### ☐ Step 9 — Deliverables
+### ◐ Step 9 — Deliverables
 - README: how to run, key decisions, what was cut, what I'd do with more time, link to the AI log.
 - `docs/AI_PROMPTS.md` complete.
 - Screenshots of every screen on one phone (`docs/screenshots/`): Notices, Opened, Save failed,
   Loading, Empty, Unread empty, Error — light + dark, en + bn where it matters — and a 30 s recording.
 - Final `flutter analyze`, `dart format --set-exit-if-changed .`, `flutter test`.
+- *As built:* README written (run, every state, decisions, bonus, cuts, more time, screenshot
+  grid `01-notices.png` … `12-debug.png` + `recording.mp4`). Writing "how to see every state"
+  showed the error view was unreachable with the debug switch (pull to refresh keeps the list,
+  restart resets the switches), so the debug sheet got *Reload from scratch*, and the screen's
+  state switch now checks loading → error → data (Riverpod keeps the last list in those states).
 - **Commit:** `docs: README, AI usage log and screenshots`
 
 ---

@@ -68,6 +68,7 @@
     "failNextLoad": "Fail the next load once",
     "failNextSave": "Fail the next save once",
     "emptyResponse": "Empty response",
-    "slowNetwork": "Slow network (5 s delay)"
+    "slowNetwork": "Slow network (5 s delay)",
+    "reload": "Reload from scratch"
   }
 }

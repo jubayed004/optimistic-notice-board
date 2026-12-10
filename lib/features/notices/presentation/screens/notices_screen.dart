@@ -34,7 +34,14 @@ class NoticesScreen extends ConsumerWidget {
           maxScaleFactor: _appBarMaxTextScale,
           child: GestureDetector(
             // Debug builds only: the switches that make the next load or save fail.
-            onLongPress: kDebugMode ? () => showDebugSheet(context) : null,
+            onLongPress: kDebugMode
+                ? () => showDebugSheet(
+                    context,
+                    onReload: ref
+                        .read(noticesControllerProvider.notifier)
+                        .retry,
+                  )
+                : null,
             behavior: HitTestBehavior.opaque,
             // A 48 dp tall target, like every other control.
             child: ConstrainedBox(
@@ -61,12 +68,16 @@ class NoticesScreen extends ConsumerWidget {
           children: [
             const NoticeFilterChips(),
             Expanded(
+              // Order matters: Riverpod keeps the last list inside a loading or error state.
+              // A full (re)load shows the skeleton and then the error view, even if a list was
+              // there before. Pull to refresh never enters these states: it keeps the list and
+              // shows a snackbar on failure.
               child: switch (notices) {
-                AsyncValue(hasValue: true) => const _NoticeList(),
+                AsyncValue(isLoading: true) => const NoticeListSkeleton(),
                 AsyncValue(hasError: true) => _LoadError(
                   onRetry: ref.read(noticesControllerProvider.notifier).retry,
                 ),
-                _ => const NoticeListSkeleton(),
+                _ => const _NoticeList(),
               },
             ),
           ],
