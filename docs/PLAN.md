@@ -186,7 +186,7 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
   "Attachment: …" and get a "Copy link" action.
 - **Commit(s):** `feat(notices): category filter`, `feat(notices): swipe to toggle read with undo`, …
 
-### ◐ Step 9 — Deliverables
+### ☑ Step 9 — Deliverables
 - README: how to run, key decisions, what was cut, what I'd do with more time, link to the AI log.
 - `docs/AI_PROMPTS.md` complete.
 - Screenshots of every screen on one phone (`docs/screenshots/`): Notices, Opened, Save failed,
@@ -197,6 +197,12 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
   showed the error view was unreachable with the debug switch (pull to refresh keeps the list,
   restart resets the switches), so the debug sheet got *Reload from scratch*, and the screen's
   state switch now checks loading → error → data (Riverpod keeps the last list in those states).
+  Screenshots and the recording are real, made on the iPhone 16 simulator by
+  `integration_test/screenshots_test.dart` (via `test_driver/integration_test.dart`) and
+  `tool/record_demo.sh` + `integration_test/demo_test.dart`. Building for iOS showed
+  `connectivity_plus` 7.3 needs Xcode 26, so it is held at `>=7.0.0 <7.1.0`. The recording also
+  showed the Undo snackbar never went away (an action makes a SnackBar persist since 3.29), so
+  it has `persist: false`; the "Couldn't … · RETRY" ones still stay.
 - **Commit:** `docs: README, AI usage log and screenshots`
 
 ---

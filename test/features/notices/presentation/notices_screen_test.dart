@@ -127,6 +127,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Marked as read'), findsOneWidget);
+      expect(tester.widget<SnackBar>(find.byType(SnackBar)).persist, isFalse);
       expect(
         find.text('Title a'),
         findsOneWidget,

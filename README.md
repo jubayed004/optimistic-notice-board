@@ -33,6 +33,9 @@ fvm flutter test            # 89 tests: unit, widget, accessibility, architectur
 Flutter 3.50 moved Material out of `package:flutter`, so widgets import
 `package:material_ui/material_ui.dart`.
 
+`connectivity_plus` is held below 7.1: 7.1 and later need Xcode 26 (the iOS 26 SDK) to build
+for iOS, and 7.0 builds with Xcode 16.
+
 ### Seeing every state
 
 | State | How |
@@ -127,20 +130,33 @@ Stack: `flutter_riverpod` + `riverpod_annotation` (codegen), `go_router`, `dio`,
 - **An offline copy of the list.** If the first load fails, the error view shows. Read flags are
   kept on the phone, but the notices themselves are not.
 - **A shimmer on the skeleton.** It is static grey shapes in the cards' layout.
-- **Golden and on-device tests.** Widget tests cover the behaviour, but nothing compares pixels
-  or runs on a real phone.
+- **Golden tests.** Widget tests cover the behaviour, but nothing compares pixels. The only
+  on-device runs are the two that make the screenshots and the recording (below); they drive
+  the app but are not a test suite.
 
 ## What I would do with more time
 
 - Cache the last list (and show it with an "offline" banner) instead of a bare error.
-- `integration_test` on a device for the main flows, and golden tests for light/dark × en/bn.
+- Golden tests for light/dark × en/bn, and the on-device runs turned into real flow tests in CI.
 - CI (GitHub Actions) that runs analyze, format and test on every push.
 - Open attachments with `url_launcher`, and add a shimmer to the skeleton.
 - Pagination and a real backend behind the same `NoticeRepository`.
 
 ## Screenshots
 
-All taken on one phone. Files are in [`docs/screenshots/`](docs/screenshots/).
+All taken on one phone (iPhone 16 simulator) by the app itself, not mocked up. Files are in
+[`docs/screenshots/`](docs/screenshots/). To make them again, on a booted simulator:
+
+```bash
+xcrun simctl list devices booted     # the simulator's id
+fvm flutter drive --driver=test_driver/integration_test.dart \
+  --target=integration_test/screenshots_test.dart -d SIMULATOR_ID
+tool/record_demo.sh SIMULATOR_ID     # the 30 s recording
+```
+
+`integration_test/screenshots_test.dart` walks through every state with the real mock API and
+debug switches and saves a screenshot at each one; `tool/record_demo.sh` runs
+`integration_test/demo_test.dart` at a human pace and records the simulator's screen.
 
 | Notices | Opened | Save failed (rollback) |
 |---|---|---|
@@ -158,7 +174,8 @@ All taken on one phone. Files are in [`docs/screenshots/`](docs/screenshots/).
 |---|---|---|
 | ![Swipe](docs/screenshots/10-swipe-undo.png) | ![Attachment](docs/screenshots/11-attachment.png) | ![Debug](docs/screenshots/12-debug.png) |
 
-Screen recording (30 s): [docs/screenshots/recording.mp4](docs/screenshots/recording.mp4)
+Screen recording (29 s: loading → open → failed save and Retry → swipe and Undo → Mark all read
+→ Bangla → dark): [docs/screenshots/recording.mp4](docs/screenshots/recording.mp4)
 
 ## Commits
 

@@ -387,3 +387,15 @@ before starting the attachment chip.
 ("Done, start Step 9.")
 
 ---
+
+### 37 — 2026-12-10 · Real screenshots and video
+
+> accha tumi je screen short tar por video dicho ei golo kiso dekh jache nah tumi real golo dau mioa?
+
+("The screenshots and video you listed — nothing shows. Can you make the real ones?")
+
+**Result:** Claude made them on the iPhone 16 simulator with `integration_test` (a screenshot
+tour and a 29 s recorded demo, `tool/record_demo.sh`). On the way: `connectivity_plus` held
+below 7.1 (needs Xcode 26), and the Undo snackbar now times out (`persist: false`).
+
+---

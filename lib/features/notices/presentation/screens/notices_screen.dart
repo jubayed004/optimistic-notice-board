@@ -135,6 +135,9 @@ Future<void> _toggleRead(
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
+        // A snackbar with an action stays until dismissed (Flutter 3.29+). An Undo should
+        // time out like any other; the "Couldn't … · RETRY" ones do stay, on purpose.
+        persist: false,
         content: Text(
           context.tr(read ? 'feedback.markedRead' : 'feedback.markedUnread'),
         ),

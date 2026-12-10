@@ -35,9 +35,12 @@ Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.m
 - Step 8 (bonus): ☑ category filter (`6b70be1`), ☑ swipe read/unread + Undo (`6d10f70`; adds
   `POST /notices/{id}/unread`, `markAsUnread`, `unread_ids`, `NoticesState.pending` map),
   ☑ attachment chip (`6d93d95`; copies the link, no url_launcher).
-- Step 9 in progress: README done, debug sheet *Reload from scratch*, screen switch order
-  loading → error → data. Waiting for the user's screenshots (`docs/screenshots/01-notices.png`
-  … `12-debug.png`, `recording.mp4`) before the final commit.
+- Step 9 done (`ed57867` README; then real screenshots + recording): made on the iPhone 16
+  simulator by `integration_test/screenshots_test.dart` (`flutter drive`, writes
+  `docs/screenshots/*.png`) and `tool/record_demo.sh` (`demo_test.dart`, 29 s mp4).
+  `connectivity_plus` held `<7.1` (7.1+ needs Xcode 26). Undo snackbar has `persist: false`.
+  On iOS `flutter drive` does not show the app's prints; a second simulated long-press on the
+  title doesn't open the sheet, so later sheets are opened by calling `showDebugSheet`.
 - The user sometimes says not to log a given prompt in `AI_PROMPTS.md`; respect that per prompt.
 - `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.
