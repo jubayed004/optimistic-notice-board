@@ -28,20 +28,20 @@ lib/
   app/                          app.dart (MaterialApp.router), router.dart (go_router, one route "/")
   core/
     theme/                      AppColors (ThemeExtension), AppSpacing, AppTheme light + dark
-    network/                    dio provider, ApiException → AppFailure mapping
+    network/                    dio provider (error → Failure mapping is in NoticeRepositoryImpl)
     network/mock/               MockNoticeInterceptor (answers the 4 endpoints), MockServer (in-memory flags)
-    storage/                    ReadStateStore (shared_preferences: read ids)
+    storage/                    sharedPreferencesProvider (opened in main, passed in by override)
     debug/                      DebugSwitches (fail next load / fail next save / empty / delay) + debug sheet
     widgets/                    Skeleton, EmptyView, ErrorView, shared bits
     utils/                      relative time ("2 h ago", "Yesterday", weekday) in en + bn digits
   features/notices/
     data/
-      datasources/              NoticeRemoteDataSource (dio), NoticeLocalDataSource (ReadStateStore)
+      datasources/              NoticeRemoteDataSource (dio), NoticeLocalDataSource (read ids in shared_preferences)
       dtos/                     NoticeDto, NoticeListResponse (freezed + json_serializable)
       repositories/             NoticeRepositoryImpl (+ its riverpod provider)
     domain/
       entities/                 Notice, NoticeCategory (freezed, no JSON)
-      repositories/             NoticeRepository (abstract) + Result/Failure types
+      repositories/             NoticeRepository (abstract) + its provider; failures/: Failure enum
     presentation/
       controllers/              NoticesController (@riverpod AsyncNotifier), filter + expanded providers
       screens/                  NoticesScreen
@@ -56,7 +56,7 @@ docs/                           BRIEF.md, PLAN.md, AI_PROMPTS.md, screenshots/
 **Layer rule:** `presentation` imports only `domain` (and `core`). The repository *provider* that
 binds `NoticeRepository` → `NoticeRepositoryImpl` lives in `data/`, and the controller reads it
 through the abstract type via a provider declared in `domain/` and overridden in `main.dart`
-(`ProviderScope(overrides: …)`), so no screen or controller file imports `data/`.
+(`ProviderScope(overrides: appOverrides(prefs))`, `lib/app/app_overrides.dart`), so no screen or controller file imports `data/`.
 A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` imports and fails if any appear.
 
 **Packages** (latest versions checked at Step 1):
@@ -125,7 +125,7 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
   `Failure` type (`network`, `server`, `unknown`).
 - **Commit:** `feat(notices): domain entities and repository contract`
 
-### ☐ Step 4 — Mock API + data layer
+### ☑ Step 4 — Mock API + data layer
 - `assets/mock/notices.json` — the brief's 5 + 7 more (en + bn, all three categories, mixed read
   flags, 1–2 with a `link` for the bonus).
 - `MockServer` (in-memory flags) + `MockNoticeInterceptor` (4 endpoints, delay, offline check,

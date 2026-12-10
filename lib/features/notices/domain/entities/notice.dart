@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'localized_text.dart';
 import 'notice_category.dart';
-
 part 'notice.freezed.dart';
 
 /// A single notice, as the app thinks about it.

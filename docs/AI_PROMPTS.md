@@ -283,3 +283,11 @@ itself: each file, the key lines, and why they are written that way.
 > git status
 
 ---
+
+### 25 — 2026-12-10 · Start Step 4
+
+> setp 4 soro kora jak akhon
+
+("Let's start Step 4 now.")
+
+---

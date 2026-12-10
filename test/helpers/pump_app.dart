@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/app/app.dart';
 import 'package:notice_101/app/app_locales.dart';
+import 'package:notice_101/app/app_overrides.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Starts the whole app the way `main.dart` does, in the given language.
@@ -19,9 +20,11 @@ Future<void> pumpApp(
   rootBundle.clear();
   EasyLocalization.logger.enableBuildModes = [];
   await EasyLocalization.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
 
   await tester.pumpWidget(
     ProviderScope(
+      overrides: appOverrides(prefs),
       child: EasyLocalization(
         supportedLocales: AppLocales.supported,
         path: AppLocales.translationsPath,
