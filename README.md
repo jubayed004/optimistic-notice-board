@@ -184,5 +184,7 @@ data, controller, screen, polish, and then the three bonus features.
 
 ## AI usage
 
-I built this with Claude Code (Claude Opus 5.5). The prompts are listed one by one, with what
-came out of each: [docs/AI_PROMPTS.md](docs/AI_PROMPTS.md).
+I built this with Claude Code (Claude Opus 5.5). [docs/AI_PROMPTS.md](docs/AI_PROMPTS.md) has
+how I worked with it, where it got things wrong and how that was caught, what I would do
+differently, and then the prompts one by one with what came out of each (two left out, as
+noted there).

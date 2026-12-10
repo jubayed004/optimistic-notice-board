@@ -1,9 +1,49 @@
 # AI usage log
 
-Every prompt given to an AI tool while building Notice 101, in order, word for word,
-with a one-line note on what came out of it and what I checked or changed by hand.
+Tool: Claude Code (model: Claude Opus 5.5), used for planning, code, tests and docs.
 
-Tool: Claude Code (model: Claude Opus 5.5).
+## What this log contains
+
+- Prompts **#1 to #38** in order, word for word (Bangla written in Latin letters, with an English
+  translation under each), and what came out of each one.
+- **Two prompts are left out**, by my choice: one asked why Android Studio showed errors in
+  `notices_controller.dart` (the IDE was pointing at an old Flutter SDK; the code was fine), and
+  one asked for Step 8 to be explained in simple words before starting it.
+- Prompts after #38 (reviewing and tidying this log and the README before submission) are not
+  logged.
+
+## How I worked with the AI
+
+1. **Plan first.** The first prompt asked for a plan before any code. `docs/PLAN.md` splits the
+   brief into 9 steps with decisions written down; I accepted its open questions as proposed.
+2. **One step at a time, on my word.** Claude started a step only when I said so, and each step
+   ended with `flutter analyze` clean, `dart format` clean, all tests green and one commit.
+3. **I ran all git myself.** Claude gave the commands and the commit message; I read
+   `git status`, then committed and pushed every commit in the history. Commits carry a
+   `Co-Authored-By: Claude` line, so the AI's part is visible in the history as well as here.
+4. **Explained before committed.** From Step 2 on, Claude walked me through each file it wrote:
+   the key lines and why they are written that way, so I can explain and change the code myself.
+
+## Where the AI got it wrong, and how it was caught
+
+| What went wrong | Caught by | Fix |
+|---|---|---|
+| Step 9 was committed with a README that linked to screenshots that did not exist yet. | Me, looking at the README (#38) | Real screenshots and a recording made on a simulator by `integration_test` |
+| Claude started a new step while the previous step's work was still uncommitted (Steps 6, 7 and the attachment chip). | Claude, checking `git log` first | Stopped, asked me to commit, then went on, so each step stays one commit |
+| Claude ran one git command (`git mv`) although git is mine to run. | Claude, and it told me | No harm (a file move); git stayed with me after that |
+| The error view could not be reached from the debug switches (Riverpod keeps the old list on error). | Claude, while writing the README's "how to see every state" | *Reload from scratch* in the debug sheet; state order loading → error → data |
+| The iOS build failed: `connectivity_plus` 7.3 needs Xcode 26. | The first simulator build | Held at `>=7.0.0 <7.1.0`, noted in the README |
+| The Undo snackbar never went away (Flutter 3.29+ keeps snackbars with an action). | The screen recording | `persist: false` on that snackbar, plus a test |
+
+## What I would do differently
+
+- **Ask "why" more, not only "start".** Most of my prompts from Step 3 on are "start step N" or
+  "done". Next time I would challenge more decisions in the prompt itself (for example, why the
+  optimistic state keeps a separate `pending` map, or ask for a test that fails on purpose).
+- **Check the result myself before "done".** The missing screenshots would have been caught by
+  opening the README before committing Step 9.
+- **Write acceptance criteria into the prompt.** "Make real screenshots" worked, but "12
+  screens on one phone, shown in the README, a recording under 30 s" says when it is finished.
 
 ---
 
@@ -275,6 +315,9 @@ itself: each file, the key lines, and why they are written that way.
 
 ("Yes, start Step 3.")
 
+**Result:** Step 3, the domain layer: `Notice`, `LocalizedText`, `NoticeCategory`,
+`NoticeFeed`, the `Failure` enum and the `NoticeRepository` contract, with tests. Commit `dadd822`.
+
 ---
 
 ### 25 — 2026-12-10 · Pasted the first two git commands
@@ -282,86 +325,111 @@ itself: each file, the key lines, and why they are written that way.
 > git add -A
 > git status
 
+(The first two of the commit commands Claude had given, sent as a message.)
+
 ---
 
-### 25 — 2026-12-10 · Start Step 4
+### 26 — 2026-12-10 · Start Step 4
 
 > setp 4 soro kora jak akhon
 
 ("Let's start Step 4 now.")
 
+**Result:** Step 4, the data layer: the mock API as a Dio interceptor over
+`assets/mock/notices.json`, one-shot debug switches, DTOs and the repository that keeps read
+state on the phone. Commit `4d29d1a`.
+
 ---
 
-### 26 — 2026-12-10 · Start Step 5
+### 27 — 2026-12-10 · Start Step 5
 
 > setp 5 shuru koro
 
 ("Start Step 5.")
 
+**Result:** Step 5, the controllers: optimistic mark-as-read with rollback, a double-tap guard
+and the unread count, tested with a fake repository that lets a test hold a save open.
+Commit `2b5b8bd`.
+
 ---
 
-### 27 — 2026-12-10 · Run flutter analyze
+### 28 — 2026-12-10 · Run flutter analyze
 
 > flutter analyze
 
 ("Run flutter analyze.")
 
+**Result:** no issues found.
+
 ---
 
-### 28 — 2026-12-10 · Start Step 6
+### 29 — 2026-12-10 · Start Step 6
 
 > step 6 shuru koro
 
 ("Start Step 6.")
 
+**Result:** Claude saw that Step 5 was not committed yet and asked me to commit it first.
+
 ---
 
-### 29 — 2026-12-10 · Step 5 committed, start Step 6
+### 30 — 2026-12-10 · Step 5 committed, start Step 6
 
 > done, step 6 shuru koro
 
 ("Done, start Step 6.")
 
+**Result:** Step 6, the screen: notice cards that open in place, filter chips with the unread
+badge, skeleton, empty and error views, the rollback snackbar with Retry and the debug sheet.
+Commit `23f99c5`.
+
 ---
 
-### 30 — 2026-12-10 · Start Step 7
+### 31 — 2026-12-10 · Start Step 7
 
 > setp 7 shuru koro
 
 ("Start Step 7.")
 
+**Result:** Claude saw that Step 6 was not committed yet and asked me to commit it first.
+
 ---
 
-### 31 — 2026-12-10 · Step 6 committed, start Step 7
+### 32 — 2026-12-10 · Step 6 committed, start Step 7
 
 > done, step 7 shuru koro
 
 ("Done, start Step 7.")
 
+**Result:** Step 7, accessibility: one screen-reader sentence per card, 48 dp tap targets,
+contrast tests in light and dark, a 200 % text test in English and Bangla, and a test that
+fails on hard-coded user text. Commit `9f065e9`.
+
 ---
 
-### 32 — 2026-12-10 · Start Step 8 (bonus)
+### 33 — 2026-12-10 · Start Step 8 (bonus)
 
 > step 8 shuru koro
 
 ("Start Step 8.")
 
-**Result:** Claude builds the three bonus features one at a time, one commit each — first the
-category filter.
+**Result:** Claude built the three bonus features one at a time, one commit each. First the
+category filter (Exams, Classes, General chips). Commit `6b70be1`.
 
 ---
 
-### 33 — 2026-12-10 · Category filter committed
+### 34 — 2026-12-10 · Category filter committed
 
 > commit done
 
 ("Commit done.")
 
-**Result:** Claude starts bonus 2: swipe a card to mark it read or unread, with Undo.
+**Result:** bonus 2: swipe a card to mark it read or unread, with Undo (adds an "unread" call
+to the mock API). Commit `6d10f70`.
 
 ---
 
-### 34 — 2026-12-10 · Go on with the attachment chip
+### 35 — 2026-12-10 · Go on with the attachment chip
 
 > koro
 
@@ -372,30 +440,39 @@ before starting the attachment chip.
 
 ---
 
-### 35 — 2026-12-10 · Swipe committed, start the attachment chip
+### 36 — 2026-12-10 · Swipe committed, start the attachment chip
 
 > done, attachment chip shuru koro
 
 ("Done, start the attachment chip.")
 
+**Result:** bonus 3: a paperclip on notices with a link, and a chip with the file name when the
+notice is open; tapping it copies the link. Commit `6d93d95`.
+
 ---
 
-### 36 — 2026-12-10 · Attachment chip committed, start Step 9
+### 37 — 2026-12-10 · Attachment chip committed, start Step 9
 
 > done, step 9 shuru koro
 
 ("Done, start Step 9.")
 
+**Result:** Step 9: the README (how to run, every state, decisions, what was cut, what next) and
+a *Reload from scratch* button in the debug sheet. I committed it as `ed57867`, before the
+screenshots existed (see the next prompt).
+
 ---
 
-### 37 — 2026-12-10 · Real screenshots and video
+### 38 — 2026-12-10 · Real screenshots and video
 
 > accha tumi je screen short tar por video dicho ei golo kiso dekh jache nah tumi real golo dau mioa?
 
 ("The screenshots and video you listed — nothing shows. Can you make the real ones?")
 
-**Result:** Claude made them on the iPhone 16 simulator with `integration_test` (a screenshot
-tour and a 29 s recorded demo, `tool/record_demo.sh`). On the way: `connectivity_plus` held
-below 7.1 (needs Xcode 26), and the Undo snackbar now times out (`persist: false`).
+**Result:** I had noticed that the README's screenshots did not show. Claude made real ones on
+the iPhone 16 simulator with `integration_test` (a screenshot tour and a 29 s recorded demo,
+`tool/record_demo.sh`) and looked at every image before handing over. On the way:
+`connectivity_plus` held below 7.1 (needs Xcode 26), and the Undo snackbar now times out
+(`persist: false`). Commit `4af038f`.
 
 ---

@@ -42,6 +42,7 @@ Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.m
   On iOS `flutter drive` does not show the app's prints; a second simulated long-press on the
   title doesn't open the sheet, so later sheets are opened by calling `showDebugSheet`.
 - The user sometimes says not to log a given prompt in `AI_PROMPTS.md`; respect that per prompt.
+- From 2026-12-10 (after prompt #38) the user said: log no further prompts in `AI_PROMPTS.md`.
 - `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.
 
