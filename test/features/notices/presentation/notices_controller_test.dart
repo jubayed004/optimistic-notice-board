@@ -5,7 +5,7 @@ import 'package:notice_101/features/notices/domain/repositories/notice_repositor
 import 'package:notice_101/features/notices/presentation/controllers/notices_controller.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_view_controller.dart';
 
-import 'fake_notice_repository.dart';
+import '../../../helpers/fake_notice_repository.dart';
 
 void main() {
   late FakeNoticeRepository repository;

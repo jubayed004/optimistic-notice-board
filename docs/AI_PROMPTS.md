@@ -315,3 +315,19 @@ itself: each file, the key lines, and why they are written that way.
 ("Start Step 6.")
 
 ---
+
+### 29 — 2026-12-10 · Step 5 committed, start Step 6
+
+> done, step 6 shuru koro
+
+("Done, start Step 6.")
+
+---
+
+### 30 — 2026-12-10 · Start Step 7
+
+> setp 7 shuru koro
+
+("Start Step 7.")
+
+---

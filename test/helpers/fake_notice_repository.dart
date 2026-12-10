@@ -12,7 +12,8 @@ Notice testNotice(String id, {bool isRead = false}) => Notice(
   category: NoticeCategory.general,
   title: LocalizedText(en: 'Title $id', bn: 'শিরোনাম $id'),
   body: LocalizedText(en: 'Body $id', bn: 'বিবরণ $id'),
-  publishedAt: DateTime.utc(2026, 12, 10),
+  // Local times, so "12 h ago" is the same in every time zone the tests run in.
+  publishedAt: DateTime(2026, 12, 10),
   isRead: isRead,
 );
 
@@ -26,6 +27,9 @@ class FakeNoticeRepository implements NoticeRepository {
   /// The next load throws this, once.
   Failure? failNextLoad;
 
+  /// While set, loads wait for it (to see the loading skeleton).
+  Completer<void>? holdLoad;
+
   int loadCalls = 0;
   final List<String> saveCalls = [];
   int markAllCalls = 0;
@@ -34,13 +38,11 @@ class FakeNoticeRepository implements NoticeRepository {
   @override
   Future<NoticeFeed> getNotices() async {
     loadCalls++;
+    await holdLoad?.future;
     final failure = failNextLoad;
     failNextLoad = null;
     if (failure != null) throw failure;
-    return NoticeFeed(
-      serverTime: DateTime.utc(2026, 12, 10, 12),
-      notices: notices,
-    );
+    return NoticeFeed(serverTime: DateTime(2026, 12, 10, 12), notices: notices);
   }
 
   @override

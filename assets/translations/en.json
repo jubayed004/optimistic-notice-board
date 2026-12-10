@@ -25,7 +25,17 @@
     "justNow": "Just now",
     "minutesAgo": "{} min ago",
     "hoursAgo": "{} h ago",
-    "yesterday": "Yesterday"
+    "yesterday": "Yesterday",
+    "daysAgo": "{} days ago",
+    "weekday": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    }
   },
   "states": {
     "emptyTitle": "No notices yet",
@@ -34,12 +44,14 @@
     "caughtUpBody": "No unread notices right now",
     "errorTitle": "Couldn't load notices",
     "errorBody": "Check your connection and try again.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "loading": "Loading notices"
   },
   "feedback": {
     "markReadFailed": "Couldn't mark as read",
     "markAllReadFailed": "Couldn't mark all as read",
-    "retry": "RETRY"
+    "retry": "RETRY",
+    "refreshFailed": "Couldn't refresh notices"
   },
   "debug": {
     "title": "Debug switches",

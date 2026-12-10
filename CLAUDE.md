@@ -20,10 +20,15 @@ Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.m
   `NoticeRepositoryImpl` (read = server || phone; saves after success; `_guard` → `Failure`).
   `noticeRepositoryProvider` lives in domain, bound in `lib/app/app_overrides.dart`.
   Riverpod 3: `Override` comes from `package:flutter_riverpod/misc.dart`.
-- Done (not yet committed by the user): Step 5 — `NoticesController` (confirmed list + optimistic
+- Done: Step 5 (`2b5b8bd`) — `NoticesController` (confirmed list + optimistic
   `savingIds`/`savingAll`, methods return `Failure?`, `retry: _noRetry`), `NoticesViewController`
   (filter, expandedId, keptIds), `unreadCountProvider`, `visibleNoticesProvider`.
-- Next: Step 6 (screen + states) — only when the user says.
+- Done (not yet committed by the user): Step 6 — `NoticesScreen` (switch on AsyncValue: data /
+  error / skeleton), `NoticeCard` (Stack accent bar, `AnimatedSize`), `NoticeFilterChips` (badge),
+  `NoticeListSkeleton`, `core/widgets/status_view.dart`, `core/utils/relative_time.dart` +
+  `localized_number.dart`, `core/debug/debug_sheet.dart` (long-press title), `_runSave` snackbar.
+  Fake repo lives in `test/helpers/`. Claude ran `git mv` for it by mistake (rename is staged).
+- Next: Step 7 (polish + accessibility) — only when the user says.
 - `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.
 

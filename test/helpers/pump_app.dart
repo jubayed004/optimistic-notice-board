@@ -5,13 +5,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/app/app.dart';
 import 'package:notice_101/app/app_locales.dart';
-import 'package:notice_101/app/app_overrides.dart';
+import 'package:notice_101/core/storage/shared_preferences_provider.dart';
+import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_notice_repository.dart';
+
 /// Starts the whole app the way `main.dart` does, in the given language.
+///
+/// The notices come from [repository] (by default a fake with two unread and one read notice),
+/// not from the mock API: that one waits 5 real seconds and asks the phone for its connection.
 Future<void> pumpApp(
   WidgetTester tester, {
   Locale locale = AppLocales.en,
+  NoticeRepository? repository,
 }) async {
   // easy_localization stores the chosen language in shared_preferences; start each test clean.
   SharedPreferences.setMockInitialValues({});
@@ -24,7 +31,17 @@ Future<void> pumpApp(
 
   await tester.pumpWidget(
     ProviderScope(
-      overrides: appOverrides(prefs),
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        noticeRepositoryProvider.overrideWithValue(
+          repository ??
+              FakeNoticeRepository([
+                testNotice('a'),
+                testNotice('b'),
+                testNotice('c', isRead: true),
+              ]),
+        ),
+      ],
       child: EasyLocalization(
         supportedLocales: AppLocales.supported,
         path: AppLocales.translationsPath,

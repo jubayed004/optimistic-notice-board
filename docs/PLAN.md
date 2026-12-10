@@ -148,13 +148,19 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
   A failed pull-to-refresh keeps the list and returns the failure (Step 6: snackbar).
 - **Commit:** `feat(notices): controller with optimistic mark-read, rollback and double-tap guard`
 
-### ☐ Step 6 — Notices screen and the three states
+### ☑ Step 6 — Notices screen and the three states
 - Header (title, unread badge, Mark all read), chips (All · Unread [n]), list of `NoticeCard`s
   with in-place expand, pull to refresh.
 - Loading skeleton (stays the full 5 s), Empty view ("No notices yet"), Unread empty
   ("You're all caught up"), Error view with Retry, snackbar with Retry on a failed save.
 - Debug sheet for the switches.
 - Widget tests: each state, tap → expands + badge counts down, failed save → unread again + snackbar.
+- *As built:* read cards are "faded" with a regular-weight `inkMuted` title and a grey icon tile
+  instead of 55 % opacity (opacity would drop the text under 4.5 : 1). The unread badge sits on
+  the Unread chip. The debug sheet opens from a long-press on the title (debug builds only), so
+  the app bar fits a 360 dp phone. Failed pull-to-refresh keeps the list and shows a snackbar.
+  Widget tests use `FakeNoticeRepository` through `pumpApp(repository: …)`, not the mock API
+  (5 s real timers, connectivity plugin).
 - **Commit:** `feat(notices): notices screen with in-place expand, states and rollback snackbar`
 
 ### ☐ Step 7 — Polish and accessibility
