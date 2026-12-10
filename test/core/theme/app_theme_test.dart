@@ -44,5 +44,23 @@ void main() {
         );
       });
     });
+
+    // Icons and shapes that carry meaning (WCAG 1.4.11, non-text contrast).
+    test('$name: icons and the unread marks reach 3 : 1', () {
+      final pairs = {
+        'unread icon on its tile': (c.brand, c.primarySoft),
+        'read icon on its tile': (c.inkMuted, c.background),
+        'accent bar and dot on a card': (c.brand, c.surface),
+        'error icon on its circle': (c.error, c.errorSoft),
+        'unread count badge': (c.primary, c.surface),
+      };
+      pairs.forEach((label, pair) {
+        expect(
+          _contrast(pair.$1, pair.$2),
+          greaterThanOrEqualTo(3),
+          reason: label,
+        );
+      });
+    });
   }
 }

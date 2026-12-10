@@ -23,12 +23,16 @@ Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.m
 - Done: Step 5 (`2b5b8bd`) — `NoticesController` (confirmed list + optimistic
   `savingIds`/`savingAll`, methods return `Failure?`, `retry: _noRetry`), `NoticesViewController`
   (filter, expandedId, keptIds), `unreadCountProvider`, `visibleNoticesProvider`.
-- Done (not yet committed by the user): Step 6 — `NoticesScreen` (switch on AsyncValue: data /
+- Done: Step 6 (`23f99c5`) — `NoticesScreen` (switch on AsyncValue: data /
   error / skeleton), `NoticeCard` (Stack accent bar, `AnimatedSize`), `NoticeFilterChips` (badge),
   `NoticeListSkeleton`, `core/widgets/status_view.dart`, `core/utils/relative_time.dart` +
   `localized_number.dart`, `core/debug/debug_sheet.dart` (long-press title), `_runSave` snackbar.
-  Fake repo lives in `test/helpers/`. Claude ran `git mv` for it by mistake (rename is staged).
-- Next: Step 7 (polish + accessibility) — only when the user says.
+  Fake repo lives in `test/helpers/`.
+- Done (not yet committed by the user): Step 7 — card `Semantics` (one sentence,
+  `notices.cardSemantics` with namedArgs), badge `semanticsLabel`, title 48 dp long-press target,
+  app-bar text clamped to 1.2×, `accessibility_test.dart`, `no_hardcoded_text_test.dart`,
+  non-text contrast test. In tests use `isSemantics` (`containsSemantics` is deprecated).
+- Next: Step 8 (bonus) — only when the user says.
 - `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.
 

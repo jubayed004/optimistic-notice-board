@@ -34,90 +34,113 @@ class NoticeCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final language = context.locale.languageCode;
     final unread = !notice.isRead;
+    final time = context.relativeTimeText(notice.publishedAt, now);
+    final category = context.tr(notice.category.labelKey);
 
-    return Material(
-      color: colors.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        side: BorderSide(color: colors.border),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _IconTile(notice: notice),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                notice.title.of(language),
-                                style: textTheme.titleSmall?.copyWith(
-                                  fontWeight: unread
-                                      ? FontWeight.w700
-                                      : FontWeight.w400,
-                                  color: unread ? colors.ink : colors.inkMuted,
+    // One sentence for a screen reader instead of four loose pieces ("Title", "New", …):
+    // "Unread. Exam reminder. 2 h ago, Exams", plus the full text once the card is open.
+    final summary = context.tr(
+      'notices.cardSemantics',
+      namedArgs: {
+        'status': context.tr(unread ? 'notices.unread' : 'notices.read'),
+        'title': notice.title.of(language),
+        'time': time,
+        'category': category,
+      },
+    );
+
+    return Semantics(
+      container: true,
+      button: true,
+      expanded: expanded,
+      label: expanded ? '$summary. ${notice.body.of(language)}' : summary,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: Material(
+        color: colors.surface,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          side: BorderSide(color: colors.border),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _IconTile(notice: notice),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  notice.title.of(language),
+                                  style: textTheme.titleSmall?.copyWith(
+                                    fontWeight: unread
+                                        ? FontWeight.w700
+                                        : FontWeight.w400,
+                                    color: unread
+                                        ? colors.ink
+                                        : colors.inkMuted,
+                                  ),
                                 ),
                               ),
-                            ),
-                            if (unread) ...[
-                              const SizedBox(width: AppSpacing.sm),
-                              const _NewLabel(),
+                              if (unread) ...[
+                                const SizedBox(width: AppSpacing.sm),
+                                const _NewLabel(),
+                              ],
                             ],
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          '${context.relativeTimeText(notice.publishedAt, now)}'
-                          ' · ${context.tr(notice.category.labelKey)}',
-                          style: textTheme.bodySmall?.copyWith(
-                            color: colors.inkMuted,
                           ),
-                        ),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 200),
-                          curve: Curves.easeOut,
-                          alignment: Alignment.topCenter,
-                          child: expanded
-                              ? Padding(
-                                  padding: const EdgeInsets.only(
-                                    top: AppSpacing.sm,
-                                  ),
-                                  child: Text(
-                                    notice.body.of(language),
-                                    style: textTheme.bodyMedium?.copyWith(
-                                      color: colors.ink,
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            '$time · $category',
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.inkMuted,
+                            ),
+                          ),
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 200),
+                            curve: Curves.easeOut,
+                            alignment: Alignment.topCenter,
+                            child: expanded
+                                ? Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: AppSpacing.sm,
                                     ),
-                                  ),
-                                )
-                              : const SizedBox(width: double.infinity),
-                        ),
-                      ],
+                                    child: Text(
+                                      notice.body.of(language),
+                                      style: textTheme.bodyMedium?.copyWith(
+                                        color: colors.ink,
+                                      ),
+                                    ),
+                                  )
+                                : const SizedBox(width: double.infinity),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            if (unread)
-              Positioned(
-                left: 0,
-                top: 0,
-                bottom: 0,
-                width: AppSpacing.xs,
-                child: ColoredBox(color: colors.brand),
-              ),
-          ],
+              if (unread)
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: AppSpacing.xs,
+                  child: ColoredBox(color: colors.brand),
+                ),
+            ],
+          ),
         ),
       ),
     );

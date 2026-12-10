@@ -12,7 +12,8 @@
     "unreadCount": "{} unread",
     "newLabel": "New",
     "unread": "Unread",
-    "read": "Read"
+    "read": "Read",
+    "cardSemantics": "{status}. {title}. {time}, {category}"
   },
   "filters": {
     "all": "All",

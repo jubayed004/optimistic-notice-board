@@ -163,9 +163,14 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
   (5 s real timers, connectivity plugin).
 - **Commit:** `feat(notices): notices screen with in-place expand, states and rollback snackbar`
 
-### ☐ Step 7 — Polish and accessibility
+### ☑ Step 7 — Polish and accessibility
 - Semantics labels, tap targets ≥ 48 dp, text scaling, contrast check in both themes,
   Bangla layout check, no hard-coded strings (grep), `flutter analyze` + `dart format`.
+- *As built:* each card is one semantics node ("Unread. Title. 2 h ago, Exams", + body when
+  open, `expanded` state, tap action); the badge reads "2 unread". Tests run Flutter's tap-target,
+  label and text-contrast guidelines in light and dark, 200 % text on 360 dp in en + bn, a
+  3 : 1 check for icons and unread marks, and a grep for string literals in widgets. App-bar text
+  is clamped to 1.2× (title + Mark all read) so it fits at 200 %; the list scales fully.
 - **Commit:** `polish: accessibility, contrast and Bangla layout`
 
 ### ☐ Step 8 — Bonus (only if the core is solid)

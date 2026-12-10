@@ -72,6 +72,11 @@ class _CountBadge extends StatelessWidget {
       ),
       child: Text(
         context.number(count),
+        // Read out as "2 unread", not a bare "2".
+        semanticsLabel: context.tr(
+          'notices.unreadCount',
+          args: [context.number(count)],
+        ),
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.labelSmall
             ?.copyWith(color: colors.onPrimary, fontWeight: FontWeight.w700),

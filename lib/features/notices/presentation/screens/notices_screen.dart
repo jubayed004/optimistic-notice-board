@@ -15,6 +15,10 @@ import '../widgets/notice_card.dart';
 import '../widgets/notice_filter_chips.dart';
 import '../widgets/notice_list_skeleton.dart';
 
+/// Text in the app bar grows with the phone's text size up to this much, and no further, so the
+/// title and the actions still fit a 360 dp phone at 200 %. The list itself scales fully.
+const _appBarMaxTextScale = 1.2;
+
 /// The one screen of the app: header, chips and the list, in its loading, error, empty and data
 /// states.
 class NoticesScreen extends ConsumerWidget {
@@ -26,10 +30,24 @@ class NoticesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: GestureDetector(
-          // Debug builds only: the switches that make the next load or save fail.
-          onLongPress: kDebugMode ? () => showDebugSheet(context) : null,
-          child: Text(context.tr('app.title')),
+        title: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: _appBarMaxTextScale,
+          child: GestureDetector(
+            // Debug builds only: the switches that make the next load or save fail.
+            onLongPress: kDebugMode ? () => showDebugSheet(context) : null,
+            behavior: HitTestBehavior.opaque,
+            // A 48 dp tall target, like every other control.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: kMinInteractiveDimension,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor: 1,
+                child: Text(context.tr('app.title')),
+              ),
+            ),
+          ),
         ),
         actions: const [
           _MarkAllReadButton(),
@@ -98,15 +116,18 @@ class _MarkAllReadButton extends ConsumerWidget {
     final unread = ref.watch(unreadCountProvider);
     final view = ref.read(noticesViewControllerProvider.notifier);
 
-    return TextButton(
-      onPressed: unread == 0
-          ? null
-          : () => _runSave(
-              context,
-              view.markAllRead,
-              failedKey: 'feedback.markAllReadFailed',
-            ),
-      child: Text(context.tr('notices.markAllRead')),
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: _appBarMaxTextScale,
+      child: TextButton(
+        onPressed: unread == 0
+            ? null
+            : () => _runSave(
+                context,
+                view.markAllRead,
+                failedKey: 'feedback.markAllReadFailed',
+              ),
+        child: Text(context.tr('notices.markAllRead')),
+      ),
     );
   }
 }

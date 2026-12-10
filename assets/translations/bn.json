@@ -12,7 +12,8 @@
     "unreadCount": "{}টি অপঠিত",
     "newLabel": "নতুন",
     "unread": "অপঠিত",
-    "read": "পঠিত"
+    "read": "পঠিত",
+    "cardSemantics": "{status}। {title}। {time}, {category}"
   },
   "filters": {
     "all": "সব",
