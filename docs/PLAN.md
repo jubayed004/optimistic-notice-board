@@ -173,14 +173,17 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
   is clamped to 1.2× (title + Mark all read) so it fits at 200 %; the list scales fully.
 - **Commit:** `polish: accessibility, contrast and Bangla layout`
 
-### ◐ Step 8 — Bonus (only if the core is solid)
+### ☑ Step 8 — Bonus (only if the core is solid)
 - ☑ Category chips (Exams · Classes · General): `NoticeFilter` enum carries its category; chips row scrolls sideways.
 - ☑ Swipe to mark read / unread with an Undo snackbar: `Dismissible` + `confirmDismiss → false`
   (card springs back), a custom semantics action for screen readers. Needs a way back to unread
   the brief's API lacks: our `POST /notices/{id}/unread`, plus `notices.unread_ids` on the phone
   (read = (server ∨ phone-read) ∧ ¬phone-unread). `NoticesState.pending` maps id → target, and a
   finished save drops its entry only if no newer change (Undo) replaced it.
-- Attachment chip when a notice has a `link`.
+- ☑ Attachment chip when a notice has a `link`: a paperclip in the meta line, and an
+  `ActionChip` with the file name in the opened card. The links are made up (example.com), so
+  the chip copies the link ("Link copied") instead of adding `url_launcher`; screen readers hear
+  "Attachment: …" and get a "Copy link" action.
 - **Commit(s):** `feat(notices): category filter`, `feat(notices): swipe to toggle read with undo`, …
 
 ### ☐ Step 9 — Deliverables

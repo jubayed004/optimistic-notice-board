@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/app/app_locales.dart';
@@ -156,6 +157,65 @@ void main() {
       expect(unreadBadge('3'), findsOneWidget);
       repository.succeed();
       await tester.pumpAndSettle();
+    });
+  });
+
+  group('attachment', () {
+    const link = 'https://example.com/notice-101/exam-routine.pdf';
+
+    testWidgets('an opened notice with a link shows a chip that copies it', (
+      tester,
+    ) async {
+      String? copied;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copied =
+                (call.arguments as Map<Object?, Object?>)['text'] as String?;
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+      await pumpApp(
+        tester,
+        repository: FakeNoticeRepository([
+          testNotice('a', isRead: true, link: link),
+        ]),
+      );
+
+      // Closed: only the paperclip hint, no chip yet.
+      expect(find.byIcon(Icons.attach_file), findsOneWidget);
+      expect(find.text('exam-routine.pdf'), findsNothing);
+
+      await tester.tap(find.text('Title a'));
+      await tester.pumpAndSettle();
+      expect(
+        find.widgetWithText(ActionChip, 'exam-routine.pdf'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('exam-routine.pdf'));
+      await tester.pumpAndSettle();
+      expect(copied, link);
+      expect(find.text('Link copied'), findsOneWidget);
+      // The chip's tap did not reach the card: it is still open.
+      expect(find.text('Body a'), findsOneWidget);
+    });
+
+    testWidgets('a notice without a link has no chip', (tester) async {
+      await pumpApp(tester, repository: repository);
+      await tester.tap(find.text('Title c'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ActionChip), findsNothing);
+      expect(find.byIcon(Icons.attach_file), findsNothing);
     });
   });
 

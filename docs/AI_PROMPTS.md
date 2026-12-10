@@ -371,3 +371,11 @@ category filter.
 before starting the attachment chip.
 
 ---
+
+### 35 — 2026-12-10 · Swipe committed, start the attachment chip
+
+> done, attachment chip shuru koro
+
+("Done, start the attachment chip.")
+
+---

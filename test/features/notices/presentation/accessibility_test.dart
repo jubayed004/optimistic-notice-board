@@ -78,6 +78,24 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('a screen reader hears about the attachment', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpApp(
+      tester,
+      repository: FakeNoticeRepository([
+        testNotice('a', link: 'https://example.com/notice-101/notes.pdf'),
+      ]),
+    );
+
+    expect(
+      find.bySemanticsLabel(
+        'Unread. Title a. 12 h ago, General. Attachment: notes.pdf',
+      ),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
+
   testWidgets('the unread count is read out in words', (tester) async {
     final semantics = tester.ensureSemantics();
     await pumpApp(tester, repository: repository);

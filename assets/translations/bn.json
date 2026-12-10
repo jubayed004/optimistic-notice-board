@@ -15,7 +15,9 @@
     "read": "পঠিত",
     "cardSemantics": "{status}। {title}। {time}, {category}",
     "markRead": "পড়া হয়েছে চিহ্নিত করো",
-    "markUnread": "অপঠিত চিহ্নিত করো"
+    "markUnread": "অপঠিত চিহ্নিত করো",
+    "attachment": "সংযুক্তি: {}",
+    "copyLink": "লিংক কপি করো"
   },
   "filters": {
     "all": "সব",
@@ -58,7 +60,8 @@
     "markedRead": "পড়া হয়েছে চিহ্নিত হলো",
     "markedUnread": "অপঠিত চিহ্নিত হলো",
     "markUnreadFailed": "অপঠিত চিহ্নিত করা যায়নি",
-    "undo": "ফিরিয়ে নাও"
+    "undo": "ফিরিয়ে নাও",
+    "linkCopied": "লিংক কপি হয়েছে"
   },
   "debug": {
     "title": "ডিবাগ সুইচ",

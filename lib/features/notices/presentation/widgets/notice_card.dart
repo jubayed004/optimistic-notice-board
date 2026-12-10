@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -42,6 +43,8 @@ class NoticeCard extends StatelessWidget {
     final unread = !notice.isRead;
     final time = context.relativeTimeText(notice.publishedAt, now);
     final category = context.tr(notice.category.labelKey);
+    final link = notice.link;
+    final attachment = link == null ? null : _fileName(link);
 
     // One sentence for a screen reader instead of four loose pieces ("Title", "New", …):
     // "Unread. Exam reminder. 2 h ago, Exams", plus the full text once the card is open.
@@ -59,7 +62,12 @@ class NoticeCard extends StatelessWidget {
       container: true,
       button: true,
       expanded: expanded,
-      label: expanded ? '$summary. ${notice.body.of(language)}' : summary,
+      label: [
+        summary,
+        if (expanded) notice.body.of(language),
+        if (attachment != null)
+          context.tr('notices.attachment', args: [attachment]),
+      ].join('. '),
       onTap: onTap,
       excludeSemantics: true,
       // A swipe cannot be done with a screen reader, so the same action is offered in its menu.
@@ -67,6 +75,9 @@ class NoticeCard extends StatelessWidget {
         CustomSemanticsAction(
           label: context.tr(unread ? 'notices.markRead' : 'notices.markUnread'),
         ): onToggleRead,
+        if (expanded && link != null)
+          CustomSemanticsAction(label: context.tr('notices.copyLink')): () =>
+              _copyLink(context, link),
       },
       child: Dismissible(
         key: ValueKey('swipe-${notice.id}'),
@@ -128,8 +139,28 @@ class NoticeCard extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: AppSpacing.xs),
-                            Text(
-                              '$time · $category',
+                            Text.rich(
+                              TextSpan(
+                                text: '$time · $category',
+                                children: [
+                                  // A small paperclip, so an attachment shows before opening.
+                                  if (link != null)
+                                    WidgetSpan(
+                                      alignment: PlaceholderAlignment.middle,
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsetsDirectional.only(
+                                              start: AppSpacing.xs,
+                                            ),
+                                        child: Icon(
+                                          Icons.attach_file,
+                                          size: 14,
+                                          color: colors.inkMuted,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
                               style: textTheme.bodySmall?.copyWith(
                                 color: colors.inkMuted,
                               ),
@@ -143,11 +174,28 @@ class NoticeCard extends StatelessWidget {
                                       padding: const EdgeInsets.only(
                                         top: AppSpacing.sm,
                                       ),
-                                      child: Text(
-                                        notice.body.of(language),
-                                        style: textTheme.bodyMedium?.copyWith(
-                                          color: colors.ink,
-                                        ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        spacing: AppSpacing.sm,
+                                        children: [
+                                          Text(
+                                            notice.body.of(language),
+                                            style: textTheme.bodyMedium
+                                                ?.copyWith(color: colors.ink),
+                                          ),
+                                          if (link != null &&
+                                              attachment != null)
+                                            ActionChip(
+                                              avatar: Icon(
+                                                Icons.attach_file,
+                                                color: colors.primary,
+                                              ),
+                                              label: Text(attachment),
+                                              onPressed: () =>
+                                                  _copyLink(context, link),
+                                            ),
+                                        ],
                                       ),
                                     )
                                   : const SizedBox(width: double.infinity),
@@ -172,6 +220,23 @@ class NoticeCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// "exam-routine.pdf" from "https://example.com/notice-101/exam-routine.pdf".
+  static String _fileName(String link) {
+    final segments = Uri.tryParse(link)?.pathSegments ?? const [];
+    return segments.lastWhere((s) => s.isNotEmpty, orElse: () => link);
+  }
+
+  /// The links are made up (example.com), so the chip copies the link instead of opening it;
+  /// a real app would open it with url_launcher.
+  static Future<void> _copyLink(BuildContext context, String link) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final copied = context.tr('feedback.linkCopied');
+    await Clipboard.setData(ClipboardData(text: link));
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(copied)));
   }
 }
 

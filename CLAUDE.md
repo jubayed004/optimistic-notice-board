@@ -32,9 +32,10 @@ Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.m
   `notices.cardSemantics` with namedArgs), badge `semanticsLabel`, title 48 dp long-press target,
   app-bar text clamped to 1.2×, `accessibility_test.dart`, `no_hardcoded_text_test.dart`,
   non-text contrast test. In tests use `isSemantics` (`containsSemantics` is deprecated).
-- Step 8 (bonus) in progress, one commit per feature. ☑ category filter (`6b70be1`).
-  ☑ swipe read/unread + Undo (not yet committed; adds `POST /notices/{id}/unread`,
-  `markAsUnread`, `unread_ids`, `NoticesState.pending` map). Next: attachment chip.
+- Step 8 (bonus): ☑ category filter (`6b70be1`), ☑ swipe read/unread + Undo (`6d10f70`; adds
+  `POST /notices/{id}/unread`, `markAsUnread`, `unread_ids`, `NoticesState.pending` map),
+  ☑ attachment chip (not yet committed; copies the link, no url_launcher).
+- Next: Step 9 (deliverables: README, screenshots, recording) — only when the user says.
 - The user sometimes says not to log a given prompt in `AI_PROMPTS.md`; respect that per prompt.
 - `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.

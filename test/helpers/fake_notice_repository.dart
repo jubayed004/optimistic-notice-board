@@ -11,6 +11,7 @@ Notice testNotice(
   String id, {
   bool isRead = false,
   NoticeCategory category = NoticeCategory.general,
+  String? link,
 }) => Notice(
   id: id,
   category: category,
@@ -19,6 +20,7 @@ Notice testNotice(
   // Local times, so "12 h ago" is the same in every time zone the tests run in.
   publishedAt: DateTime(2026, 12, 10),
   isRead: isRead,
+  link: link,
 );
 
 /// A repository the test drives by hand: every save waits until the test answers it with

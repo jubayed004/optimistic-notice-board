@@ -15,7 +15,9 @@
     "read": "Read",
     "cardSemantics": "{status}. {title}. {time}, {category}",
     "markRead": "Mark as read",
-    "markUnread": "Mark as unread"
+    "markUnread": "Mark as unread",
+    "attachment": "Attachment: {}",
+    "copyLink": "Copy link"
   },
   "filters": {
     "all": "All",
@@ -58,7 +60,8 @@
     "markedRead": "Marked as read",
     "markedUnread": "Marked as unread",
     "markUnreadFailed": "Couldn't mark as unread",
-    "undo": "UNDO"
+    "undo": "UNDO",
+    "linkCopied": "Link copied"
   },
   "debug": {
     "title": "Debug switches",
