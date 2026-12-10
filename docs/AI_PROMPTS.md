@@ -245,3 +245,41 @@ I'm asking, right?")
 **Result:** Claude explained Step 2 in plain words (what each piece is and why), then built it.
 
 ---
+
+### 22 — 2026-12-09 · Explain the code itself
+
+> sohoj bhashay bujhuye mane bojhi nai asole tumi ki bolte caccho ?ami bolchi amake bojhabe code
+> tumi jevabe korte caccho oi vabe koro
+
+("I didn't get what you mean by 'explain in simple words'. What I'm saying is: explain the code to
+me — build it the way you think is right, and explain it that way.")
+
+**Result:** from Step 3 on, Claude builds the code as it judges best and walks through the code
+itself: each file, the key lines, and why they are written that way.
+
+---
+
+### 23 — 2026-12-10 · Where did we stop, what's next?
+
+> tumi jno kal amra kon porjonto kaj korchilam akhon amra ki soro korbo ?
+
+("Do you know how far we got yesterday? What do we start now?")
+
+**Result:** Claude summarised the state (Steps 1–2 done and pushed) and proposed Step 3 (domain layer) next.
+
+---
+
+### 24 — 2026-12-10 · Start Step 3
+
+> hya step 3 soro koro
+
+("Yes, start Step 3.")
+
+---
+
+### 25 — 2026-12-10 · Pasted the first two git commands
+
+> git add -A
+> git status
+
+---

@@ -120,7 +120,7 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
 - `go_router` with the single `/` route, `MaterialApp.router`.
 - **Commit:** `feat: theme (light/dark), en/bn localization and router shell`
 
-### ☐ Step 3 — Domain layer
+### ☑ Step 3 — Domain layer
 - `Notice` entity (freezed), `NoticeCategory` enum, `NoticeRepository` interface,
   `Failure` type (`network`, `server`, `unknown`).
 - **Commit:** `feat(notices): domain entities and repository contract`

@@ -3,21 +3,24 @@
 Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.md` (written out from
 `docs/Assessment Brief.pdf`, which wins if they differ); the step-by-step plan and decisions are `docs/PLAN.md`.
 
-## Where we are (2026-12-09)
+## Where we are (2026-12-10)
 
 - Done: Step 1 — Flutter **3.50.2 pinned with FVM** (`.fvmrc`; run `fvm flutter …`), packages added,
   lints incl. `riverpod_lint` (analysis_options `plugins:`), app boots to an empty screen.
   3.50.2 deprecates `package:flutter/material.dart`: import `package:material_ui/material_ui.dart`.
-- Git: `eddda91` (scaffold + docs), `2b48208` (Step 1) pushed to `origin/main`, author `jubayed004`.
+- Git: `eddda91` (scaffold + docs), `2b48208` (Step 1), `66c6e0a` (Step 2) pushed to `origin/main`, author `jubayed004`.
 - Done: Step 2 — `AppColors`/`AppSpacing`/`AppTheme` (light + dark, contrast test), en/bn JSON,
-  language + theme toggles, `go_router` shell. Not committed yet when written.
-- Next: Step 3 (domain layer) — only when the user says.
+  language + theme toggles, `go_router` shell.
+- Done (not yet committed by the user): Step 3 — `Notice`, `LocalizedText` (en+bn, `of(code)`),
+  `NoticeCategory`, `NoticeFeed` (server_time + list), `Failure` enum (implements Exception,
+  repository throws only it), `NoticeRepository` (getNotices / markAsRead / markAllAsRead).
+- Next: Step 4 (mock API + data layer) — only when the user says.
 - `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.
 
 ## Working rules
 
-- Before each step, explain it simply first (the user must defend the code in the interview).
+- After building a step, walk the user through the code itself: each file, key lines, why (interview prep).
 - Work one Plan step at a time, only when the user says to start it. Mark the step ◐ / ☑ in `PLAN.md`.
 - Each step ends with `flutter analyze` clean, `dart format .`, tests green and one commit
   (message as listed in the plan).
