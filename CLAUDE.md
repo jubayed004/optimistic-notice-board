@@ -28,11 +28,13 @@ Notice 101: a Flutter take-home for 10 Minute School. The brief is `docs/BRIEF.m
   `NoticeListSkeleton`, `core/widgets/status_view.dart`, `core/utils/relative_time.dart` +
   `localized_number.dart`, `core/debug/debug_sheet.dart` (long-press title), `_runSave` snackbar.
   Fake repo lives in `test/helpers/`.
-- Done (not yet committed by the user): Step 7 — card `Semantics` (one sentence,
+- Done: Step 7 (`9f065e9`) — card `Semantics` (one sentence,
   `notices.cardSemantics` with namedArgs), badge `semanticsLabel`, title 48 dp long-press target,
   app-bar text clamped to 1.2×, `accessibility_test.dart`, `no_hardcoded_text_test.dart`,
   non-text contrast test. In tests use `isSemantics` (`containsSemantics` is deprecated).
-- Next: Step 8 (bonus) — only when the user says.
+- Step 8 (bonus) in progress, one commit per feature. ☑ category filter (not yet committed).
+  Next: swipe to toggle read with undo, then attachment chip.
+- The user sometimes says not to log a given prompt in `AI_PROMPTS.md`; respect that per prompt.
 - `PLAN.md` § 0 Q1–Q4: all accepted as proposed (2026-12-09).
 - The user writes in Bangla (Latin letters); answer in the same way. Docs and code stay in English.
 

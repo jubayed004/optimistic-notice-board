@@ -8,7 +8,8 @@ import '../../../../core/utils/localized_number.dart';
 import '../controllers/notices_controller.dart';
 import '../controllers/notices_view_controller.dart';
 
-/// All · Unread [n]. The number is the unread badge: it counts down the moment a card is opened.
+/// All · Unread [n] · Exams · Classes · General, in one row that scrolls sideways when it does
+/// not fit. The number is the unread badge: it counts down the moment a card is opened.
 class NoticeFilterChips extends ConsumerWidget {
   const NoticeFilterChips({super.key});
 
@@ -20,14 +21,15 @@ class NoticeFilterChips extends ConsumerWidget {
     final unread = ref.watch(unreadCountProvider);
     final view = ref.read(noticesViewControllerProvider.notifier);
 
-    return Padding(
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
         AppSpacing.xs,
         AppSpacing.lg,
         AppSpacing.sm,
       ),
-      child: Wrap(
+      child: Row(
         spacing: AppSpacing.sm,
         children: [
           ChoiceChip(
@@ -49,6 +51,14 @@ class NoticeFilterChips extends ConsumerWidget {
             selected: filter == NoticeFilter.unread,
             onSelected: (_) => view.selectFilter(NoticeFilter.unread),
           ),
+          for (final category in NoticeFilter.values.where(
+            (filter) => filter.category != null,
+          ))
+            ChoiceChip(
+              label: Text(context.tr('filters.${category.name}')),
+              selected: filter == category,
+              onSelected: (_) => view.selectFilter(category),
+            ),
         ],
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
 import 'package:notice_101/features/notices/domain/failures/failure.dart';
 import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_controller.dart';
@@ -223,6 +224,24 @@ void main() {
       view().selectFilter(NoticeFilter.all);
       view().selectFilter(NoticeFilter.unread);
       expect(visibleIds(), ['b']);
+    });
+
+    test('a category chip shows only that category', () async {
+      repository.notices = [
+        testNotice('x', category: NoticeCategory.exams),
+        testNotice('y', category: NoticeCategory.classes),
+        testNotice('z', category: NoticeCategory.exams, isRead: true),
+      ];
+      await controller().refresh();
+
+      view().selectFilter(NoticeFilter.exams);
+      expect(visibleIds(), ['x', 'z']);
+
+      view().selectFilter(NoticeFilter.classes);
+      expect(visibleIds(), ['y']);
+
+      view().selectFilter(NoticeFilter.general);
+      expect(visibleIds(), isEmpty);
     });
 
     test('mark all read empties the Unread list', () async {

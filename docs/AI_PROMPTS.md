@@ -339,3 +339,14 @@ itself: each file, the key lines, and why they are written that way.
 ("Done, start Step 7.")
 
 ---
+
+### 32 — 2026-12-10 · Start Step 8 (bonus)
+
+> step 8 shuru koro
+
+("Start Step 8.")
+
+**Result:** Claude builds the three bonus features one at a time, one commit each — first the
+category filter.
+
+---

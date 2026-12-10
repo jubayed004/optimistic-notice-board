@@ -173,8 +173,8 @@ A test (`test/architecture_test.dart`) greps `presentation/` for `/data/` import
   is clamped to 1.2× (title + Mark all read) so it fits at 200 %; the list scales fully.
 - **Commit:** `polish: accessibility, contrast and Bangla layout`
 
-### ☐ Step 8 — Bonus (only if the core is solid)
-- Category chips (Exams · Classes · General).
+### ◐ Step 8 — Bonus (only if the core is solid)
+- ☑ Category chips (Exams · Classes · General): `NoticeFilter` enum carries its category; chips row scrolls sideways.
 - Swipe to mark read / unread with an Undo snackbar.
 - Attachment chip when a notice has a `link`.
 - **Commit(s):** `feat(notices): category filter`, `feat(notices): swipe to toggle read with undo`, …

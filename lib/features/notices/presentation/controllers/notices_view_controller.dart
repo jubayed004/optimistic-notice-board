@@ -2,14 +2,26 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/entities/notice.dart';
+import '../../domain/entities/notice_category.dart';
 import '../../domain/failures/failure.dart';
 import 'notices_controller.dart';
 
 part 'notices_view_controller.freezed.dart';
 part 'notices_view_controller.g.dart';
 
-/// The chips above the list.
-enum NoticeFilter { all, unread }
+/// The chips above the list: everything, only unread, or one category.
+enum NoticeFilter {
+  all,
+  unread,
+  exams(NoticeCategory.exams),
+  classes(NoticeCategory.classes),
+  general(NoticeCategory.general);
+
+  const NoticeFilter([this.category]);
+
+  /// The category this chip shows, or null for All and Unread.
+  final NoticeCategory? category;
+}
 
 /// What the screen shows of the list: which chip is on, which card is open.
 @freezed
@@ -80,6 +92,10 @@ List<Notice> visibleNotices(Ref ref) {
     NoticeFilter.unread => [
       for (final notice in notices)
         if (!notice.isRead || view.keptIds.contains(notice.id)) notice,
+    ],
+    NoticeFilter.exams || NoticeFilter.classes || NoticeFilter.general => [
+      for (final notice in notices)
+        if (notice.category == view.filter.category) notice,
     ],
   };
 }

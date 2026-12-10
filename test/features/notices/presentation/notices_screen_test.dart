@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/app/app_locales.dart';
+import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
 import 'package:notice_101/features/notices/domain/failures/failure.dart';
 
 import '../../../helpers/fake_notice_repository.dart';
@@ -124,6 +125,25 @@ void main() {
 
       expect(find.text('Title a'), findsOneWidget);
       expect(find.text('Title c'), findsNothing);
+    });
+
+    testWidgets('a category chip shows only that category', (tester) async {
+      await pumpApp(
+        tester,
+        repository: FakeNoticeRepository([
+          testNotice('a', category: NoticeCategory.exams),
+          testNotice('b', category: NoticeCategory.classes),
+        ]),
+      );
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Exams'));
+      await tester.pumpAndSettle();
+      expect(find.text('Title a'), findsOneWidget);
+      expect(find.text('Title b'), findsNothing);
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'General'));
+      await tester.pumpAndSettle();
+      expect(find.text('No notices yet'), findsOneWidget);
     });
 
     testWidgets('mark all read empties Unread: "You\'re all caught up"', (

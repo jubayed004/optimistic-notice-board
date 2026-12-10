@@ -7,9 +7,13 @@ import 'package:notice_101/features/notices/domain/entities/notice_feed.dart';
 import 'package:notice_101/features/notices/domain/failures/failure.dart';
 import 'package:notice_101/features/notices/domain/repositories/notice_repository.dart';
 
-Notice testNotice(String id, {bool isRead = false}) => Notice(
+Notice testNotice(
+  String id, {
+  bool isRead = false,
+  NoticeCategory category = NoticeCategory.general,
+}) => Notice(
   id: id,
-  category: NoticeCategory.general,
+  category: category,
   title: LocalizedText(en: 'Title $id', bn: 'শিরোনাম $id'),
   body: LocalizedText(en: 'Body $id', bn: 'বিবরণ $id'),
   // Local times, so "12 h ago" is the same in every time zone the tests run in.

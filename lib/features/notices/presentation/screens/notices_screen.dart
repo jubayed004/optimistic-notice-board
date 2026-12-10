@@ -142,6 +142,9 @@ class _NoticeList extends ConsumerWidget {
     final expandedId = ref.watch(
       noticesViewControllerProvider.select((view) => view.expandedId),
     );
+    final filter = ref.watch(
+      noticesViewControllerProvider.select((view) => view.filter),
+    );
     final view = ref.read(noticesViewControllerProvider.notifier);
     final controller = ref.read(noticesControllerProvider.notifier);
 
@@ -150,7 +153,8 @@ class _NoticeList extends ConsumerWidget {
           _runSave(context, view.refresh, failedKey: 'feedback.refreshFailed'),
       child: visible.isEmpty
           ? _ScrollableCenter(
-              child: state.notices.isEmpty
+              // "All caught up" is only for the Unread chip; anywhere else, nothing to show.
+              child: state.notices.isEmpty || filter != NoticeFilter.unread
                   ? StatusView(
                       icon: Icons.campaign_outlined,
                       title: context.tr('states.emptyTitle'),
