@@ -62,29 +62,47 @@ class NoticesController extends _$NoticesController {
   /// Marks [id] read on screen at once, then saves it.
   ///
   /// Ignored if it already reads as read, which covers a double tap: the first tap put the id in
-  /// `savingIds`, so the second one sends nothing.
-  Future<Failure?> markRead(String id) async {
+  /// `pending`, so the second one sends nothing.
+  Future<Failure?> markRead(String id) => _setRead(id, true);
+
+  /// Marks [id] unread on screen at once, then saves it (swipe, or Undo after a swipe).
+  Future<Failure?> markUnread(String id) => _setRead(id, false);
+
+  Future<Failure?> _setRead(String id, bool read) async {
     final current = state.value;
     final notice = current?.notices.where((n) => n.id == id).firstOrNull;
-    if (current == null || notice == null || current.isRead(notice)) {
+    if (current == null || notice == null || current.isRead(notice) == read) {
       return null;
     }
 
-    _update((s) => s.copyWith(savingIds: {...s.savingIds, id}));
+    _update((s) => s.copyWith(pending: {...s.pending, id: read}));
     try {
-      await _repository.markAsRead(id);
+      await (read ? _repository.markAsRead(id) : _repository.markAsUnread(id));
       _update(
-        (s) => s.copyWith(
-          savingIds: s.savingIds.difference({id}),
-          notices: _withRead(s.notices, (n) => n.id == id),
+        (s) => _dropPending(
+          s.copyWith(
+            notices: [
+              for (final n in s.notices)
+                n.id == id ? n.copyWith(isRead: read) : n,
+            ],
+          ),
+          id,
+          read,
         ),
       );
       return null;
     } on Failure catch (failure) {
-      // Rollback: drop only this save; the notice reads as unread again.
-      _update((s) => s.copyWith(savingIds: s.savingIds.difference({id})));
+      // Rollback: drop only this change; the notice shows what it was before.
+      _update((s) => _dropPending(s, id, read));
       return failure;
     }
+  }
+
+  /// Removes the pending change for [id], unless a newer one (an Undo) has replaced it meanwhile:
+  /// that one is still on its way and must keep showing.
+  static NoticesState _dropPending(NoticesState s, String id, bool read) {
+    if (s.pending[id] != read) return s;
+    return s.copyWith(pending: {...s.pending}..remove(id));
   }
 
   /// Marks everything read on screen at once, then saves it. Ignored while it is already

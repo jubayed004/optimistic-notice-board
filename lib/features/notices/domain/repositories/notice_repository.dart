@@ -19,6 +19,9 @@ abstract interface class NoticeRepository {
   /// Marks the notice [id] read on the server and remembers it on the phone.
   Future<void> markAsRead(String id);
 
+  /// Marks the notice [id] unread again (swipe), on the server and on the phone.
+  Future<void> markAsUnread(String id);
+
   /// Marks every notice read. Returns how many changed.
   Future<int> markAllAsRead();
 }

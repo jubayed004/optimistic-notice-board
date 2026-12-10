@@ -107,6 +107,36 @@ Future<void> _runSave(
     );
 }
 
+/// A swipe: flips the notice at once and offers Undo ("Marked as read · UNDO"). If the save
+/// fails, the Undo snackbar is replaced by the usual "Couldn't … · RETRY".
+Future<void> _toggleRead(
+  BuildContext context,
+  NoticesController controller,
+  String id,
+  bool read,
+) {
+  Future<Failure?> save(bool read) =>
+      read ? controller.markRead(id) : controller.markUnread(id);
+  String failedKey(bool read) =>
+      read ? 'feedback.markReadFailed' : 'feedback.markUnreadFailed';
+
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(
+          context.tr(read ? 'feedback.markedRead' : 'feedback.markedUnread'),
+        ),
+        action: SnackBarAction(
+          label: context.tr('feedback.undo'),
+          onPressed: () =>
+              _runSave(context, () => save(!read), failedKey: failedKey(!read)),
+        ),
+      ),
+    );
+  return _runSave(context, () => save(read), failedKey: failedKey(read));
+}
+
 class _MarkAllReadButton extends ConsumerWidget {
   const _MarkAllReadButton();
 
@@ -190,6 +220,12 @@ class _NoticeList extends ConsumerWidget {
                     failedKey: 'feedback.markReadFailed',
                     // Retry only saves again; it does not close or reopen the card.
                     retry: () => controller.markRead(notice.id),
+                  ),
+                  onToggleRead: () => _toggleRead(
+                    context,
+                    controller,
+                    notice.id,
+                    !notice.isRead,
                   ),
                 );
               },

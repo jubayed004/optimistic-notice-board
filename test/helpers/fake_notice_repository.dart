@@ -36,6 +36,7 @@ class FakeNoticeRepository implements NoticeRepository {
 
   int loadCalls = 0;
   final List<String> saveCalls = [];
+  final List<String> unreadCalls = [];
   int markAllCalls = 0;
   final List<Completer<void>> _saves = [];
 
@@ -52,6 +53,12 @@ class FakeNoticeRepository implements NoticeRepository {
   @override
   Future<void> markAsRead(String id) {
     saveCalls.add(id);
+    return _wait();
+  }
+
+  @override
+  Future<void> markAsUnread(String id) {
+    unreadCalls.add(id);
     return _wait();
   }
 

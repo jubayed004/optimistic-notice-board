@@ -11,8 +11,9 @@ part 'notice_repository_impl.g.dart';
 
 /// [NoticeRepository] over the (mock) API plus the phone's storage.
 ///
-/// - A notice is read if the server says so **or** the phone remembers it. After a restart the
-///   mock server forgets, the phone does not.
+/// - A notice is read if the server says so **or** the phone remembers reading it, unless the
+///   phone remembers marking it unread. After a restart the mock server forgets, the phone does
+///   not.
 /// - The phone saves a read only after the server said yes, so a failed save leaves nothing
 ///   behind to roll back.
 /// - Every error leaves here as a [Failure].
@@ -30,13 +31,18 @@ class NoticeRepositoryImpl implements NoticeRepository {
   Future<NoticeFeed> getNotices() => _guard(() async {
     final response = await _remote.getNotices();
     final readOnPhone = _local.readIds();
+    final unreadOnPhone = _local.unreadIds();
     _loadedIds = {for (final dto in response.notices) dto.id};
 
     return NoticeFeed(
       serverTime: response.serverTime,
       notices: [
         for (final dto in response.notices)
-          dto.toEntity(isRead: dto.isRead || readOnPhone.contains(dto.id)),
+          dto.toEntity(
+            isRead:
+                (dto.isRead || readOnPhone.contains(dto.id)) &&
+                !unreadOnPhone.contains(dto.id),
+          ),
       ],
     );
   });
@@ -45,6 +51,12 @@ class NoticeRepositoryImpl implements NoticeRepository {
   Future<void> markAsRead(String id) => _guard(() async {
     await _remote.markAsRead(id);
     await _local.saveRead([id]);
+  });
+
+  @override
+  Future<void> markAsUnread(String id) => _guard(() async {
+    await _remote.markAsUnread(id);
+    await _local.saveUnread([id]);
   });
 
   @override

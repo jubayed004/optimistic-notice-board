@@ -114,6 +114,34 @@ void main() {
     });
   });
 
+  group('markAsUnread', () {
+    test('the next load returns it unread', () async {
+      await app.repository.markAsRead('n_001');
+      await app.repository.markAsUnread('n_001');
+
+      final feed = await app.repository.getNotices();
+      expect(_byId(feed.notices, 'n_001').isRead, isFalse);
+    });
+
+    test('stays unread after a restart, even if the file says read', () async {
+      // n_002 is read in the mock JSON file.
+      await app.repository.markAsUnread('n_002');
+
+      final restarted = _App(prefs);
+      final feed = await restarted.repository.getNotices();
+      expect(_byId(feed.notices, 'n_002').isRead, isFalse);
+    });
+
+    test('reading it again wins over the earlier unread', () async {
+      await app.repository.markAsUnread('n_002');
+      await app.repository.markAsRead('n_002');
+
+      final restarted = _App(prefs);
+      final feed = await restarted.repository.getNotices();
+      expect(_byId(feed.notices, 'n_002').isRead, isTrue);
+    });
+  });
+
   group('markAllAsRead', () {
     test(
       'returns how many were unread, and they stay read after a restart',

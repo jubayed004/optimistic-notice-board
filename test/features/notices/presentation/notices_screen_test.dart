@@ -116,6 +116,49 @@ void main() {
     });
   });
 
+  group('swipe', () {
+    testWidgets('marks read at once, and Undo marks it unread again', (
+      tester,
+    ) async {
+      await pumpApp(tester, repository: repository);
+
+      await tester.drag(find.text('Title a'), const Offset(500, 0));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Marked as read'), findsOneWidget);
+      expect(
+        find.text('Title a'),
+        findsOneWidget,
+        reason: 'the card is not removed',
+      );
+      expect(unreadBadge('1'), findsOneWidget);
+
+      await tester.tap(find.text('UNDO'));
+      await tester.pumpAndSettle();
+      expect(unreadBadge('2'), findsOneWidget);
+      expect(repository.saveCalls, ['a']);
+      expect(repository.unreadCalls, ['a']);
+
+      repository
+        ..succeed()
+        ..succeed();
+      await tester.pumpAndSettle();
+      expect(unreadBadge('2'), findsOneWidget);
+    });
+
+    testWidgets('a read card swipes back to unread', (tester) async {
+      await pumpApp(tester, repository: repository);
+
+      await tester.drag(find.text('Title c'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Marked as unread'), findsOneWidget);
+      expect(unreadBadge('3'), findsOneWidget);
+      repository.succeed();
+      await tester.pumpAndSettle();
+    });
+  });
+
   group('filters and mark all read', () {
     testWidgets('Unread shows only unread notices', (tester) async {
       await pumpApp(tester, repository: repository);

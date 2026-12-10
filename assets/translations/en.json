@@ -13,7 +13,9 @@
     "newLabel": "New",
     "unread": "Unread",
     "read": "Read",
-    "cardSemantics": "{status}. {title}. {time}, {category}"
+    "cardSemantics": "{status}. {title}. {time}, {category}",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread"
   },
   "filters": {
     "all": "All",
@@ -52,7 +54,11 @@
     "markReadFailed": "Couldn't mark as read",
     "markAllReadFailed": "Couldn't mark all as read",
     "retry": "RETRY",
-    "refreshFailed": "Couldn't refresh notices"
+    "refreshFailed": "Couldn't refresh notices",
+    "markedRead": "Marked as read",
+    "markedUnread": "Marked as unread",
+    "markUnreadFailed": "Couldn't mark as unread",
+    "undo": "UNDO"
   },
   "debug": {
     "title": "Debug switches",

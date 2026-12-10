@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NoticesState {
 
- DateTime get serverTime; List<Notice> get notices; Set<String> get savingIds; bool get savingAll;
+ DateTime get serverTime; List<Notice> get notices; Map<String, bool> get pending; bool get savingAll;
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $NoticesStateCopyWith<NoticesState> get copyWith => _$NoticesStateCopyWithImpl<N
 @override
 bool operator ==(Object other) {
   final _this = this as NoticesState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticesState&&(identical(other.serverTime, _this.serverTime) || other.serverTime == _this.serverTime)&&const DeepCollectionEquality().equals(other.notices, _this.notices)&&const DeepCollectionEquality().equals(other.savingIds, _this.savingIds)&&(identical(other.savingAll, _this.savingAll) || other.savingAll == _this.savingAll));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticesState&&(identical(other.serverTime, _this.serverTime) || other.serverTime == _this.serverTime)&&const DeepCollectionEquality().equals(other.notices, _this.notices)&&const DeepCollectionEquality().equals(other.pending, _this.pending)&&(identical(other.savingAll, _this.savingAll) || other.savingAll == _this.savingAll));
 }
 
 
 @override
 int get hashCode {
   final _this = this as NoticesState;
-  return Object.hash(runtimeType,_this.serverTime,const DeepCollectionEquality().hash(_this.notices),const DeepCollectionEquality().hash(_this.savingIds),_this.savingAll);
+  return Object.hash(runtimeType,_this.serverTime,const DeepCollectionEquality().hash(_this.notices),const DeepCollectionEquality().hash(_this.pending),_this.savingAll);
 }
 
 @override
 String toString() {
   final _this = this as NoticesState;
-  return 'NoticesState(serverTime: ${_this.serverTime}, notices: ${_this.notices}, savingIds: ${_this.savingIds}, savingAll: ${_this.savingAll})';
+  return 'NoticesState(serverTime: ${_this.serverTime}, notices: ${_this.notices}, pending: ${_this.pending}, savingAll: ${_this.savingAll})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $NoticesStateCopyWith<$Res>  {
   factory $NoticesStateCopyWith(NoticesState value, $Res Function(NoticesState) _then) = _$NoticesStateCopyWithImpl;
 @useResult
 $Res call({
- DateTime serverTime, List<Notice> notices, Set<String> savingIds, bool savingAll
+ DateTime serverTime, List<Notice> notices, Map<String, bool> pending, bool savingAll
 });
 
 
@@ -68,12 +68,12 @@ class _$NoticesStateCopyWithImpl<$Res>
 
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? serverTime = null,Object? notices = null,Object? savingIds = null,Object? savingAll = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? serverTime = null,Object? notices = null,Object? pending = null,Object? savingAll = null,}) {
   return _then(NoticesState(
 serverTime: null == serverTime ? _self.serverTime : serverTime // ignore: cast_nullable_to_non_nullable
 as DateTime,notices: null == notices ? _self.notices : notices // ignore: cast_nullable_to_non_nullable
-as List<Notice>,savingIds: null == savingIds ? _self.savingIds : savingIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,savingAll: null == savingAll ? _self.savingAll : savingAll // ignore: cast_nullable_to_non_nullable
+as List<Notice>,pending: null == pending ? _self.pending : pending // ignore: cast_nullable_to_non_nullable
+as Map<String, bool>,savingAll: null == savingAll ? _self.savingAll : savingAll // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -159,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime serverTime,  List<Notice> notices,  Set<String> savingIds,  bool savingAll)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime serverTime,  List<Notice> notices,  Map<String, bool> pending,  bool savingAll)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NoticesState() when $default != null:
-return $default(_that.serverTime,_that.notices,_that.savingIds,_that.savingAll);case _:
+return $default(_that.serverTime,_that.notices,_that.pending,_that.savingAll);case _:
   return orElse();
 
 }
@@ -180,10 +180,10 @@ return $default(_that.serverTime,_that.notices,_that.savingIds,_that.savingAll);
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime serverTime,  List<Notice> notices,  Set<String> savingIds,  bool savingAll)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime serverTime,  List<Notice> notices,  Map<String, bool> pending,  bool savingAll)  $default,) {final _that = this;
 switch (_that) {
 case _NoticesState():
-return $default(_that.serverTime,_that.notices,_that.savingIds,_that.savingAll);case _:
+return $default(_that.serverTime,_that.notices,_that.pending,_that.savingAll);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +200,10 @@ return $default(_that.serverTime,_that.notices,_that.savingIds,_that.savingAll);
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime serverTime,  List<Notice> notices,  Set<String> savingIds,  bool savingAll)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime serverTime,  List<Notice> notices,  Map<String, bool> pending,  bool savingAll)?  $default,) {final _that = this;
 switch (_that) {
 case _NoticesState() when $default != null:
-return $default(_that.serverTime,_that.notices,_that.savingIds,_that.savingAll);case _:
+return $default(_that.serverTime,_that.notices,_that.pending,_that.savingAll);case _:
   return null;
 
 }
@@ -215,7 +215,7 @@ return $default(_that.serverTime,_that.notices,_that.savingIds,_that.savingAll);
 
 
 class _NoticesState extends NoticesState {
-  const _NoticesState({required this.serverTime, required  List<Notice> notices,  Set<String> savingIds = const <String>{}, this.savingAll = false}): _notices = notices,_savingIds = savingIds,super._();
+  const _NoticesState({required this.serverTime, required  List<Notice> notices,  Map<String, bool> pending = const <String, bool>{}, this.savingAll = false}): _notices = notices,_pending = pending,super._();
   
 
 @override final  DateTime serverTime;
@@ -226,11 +226,11 @@ class _NoticesState extends NoticesState {
   return EqualUnmodifiableListView(_notices);
 }
 
- final  Set<String> _savingIds;
-@override@JsonKey() Set<String> get savingIds {
-  if (_savingIds is EqualUnmodifiableSetView) return _savingIds;
+ final  Map<String, bool> _pending;
+@override@JsonKey() Map<String, bool> get pending {
+  if (_pending is EqualUnmodifiableMapView) return _pending;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_savingIds);
+  return EqualUnmodifiableMapView(_pending);
 }
 
 @override@JsonKey() final  bool savingAll;
@@ -245,18 +245,18 @@ _$NoticesStateCopyWith<_NoticesState> get copyWith => __$NoticesStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticesState&&(identical(other.serverTime, serverTime) || other.serverTime == serverTime)&&const DeepCollectionEquality().equals(other.notices, _notices)&&const DeepCollectionEquality().equals(other.savingIds, _savingIds)&&(identical(other.savingAll, savingAll) || other.savingAll == savingAll));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticesState&&(identical(other.serverTime, serverTime) || other.serverTime == serverTime)&&const DeepCollectionEquality().equals(other.notices, _notices)&&const DeepCollectionEquality().equals(other.pending, _pending)&&(identical(other.savingAll, savingAll) || other.savingAll == savingAll));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,serverTime,const DeepCollectionEquality().hash(_notices),const DeepCollectionEquality().hash(_savingIds),savingAll);
+    return Object.hash(runtimeType,serverTime,const DeepCollectionEquality().hash(_notices),const DeepCollectionEquality().hash(_pending),savingAll);
 }
 
 @override
 String toString() {
-    return 'NoticesState(serverTime: $serverTime, notices: $notices, savingIds: $savingIds, savingAll: $savingAll)';
+    return 'NoticesState(serverTime: $serverTime, notices: $notices, pending: $pending, savingAll: $savingAll)';
 }
 
 
@@ -267,7 +267,7 @@ abstract mixin class _$NoticesStateCopyWith<$Res> implements $NoticesStateCopyWi
   factory _$NoticesStateCopyWith(_NoticesState value, $Res Function(_NoticesState) _then) = __$NoticesStateCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime serverTime, List<Notice> notices, Set<String> savingIds, bool savingAll
+ DateTime serverTime, List<Notice> notices, Map<String, bool> pending, bool savingAll
 });
 
 
@@ -284,12 +284,12 @@ class __$NoticesStateCopyWithImpl<$Res>
 
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? serverTime = null,Object? notices = null,Object? savingIds = null,Object? savingAll = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? serverTime = null,Object? notices = null,Object? pending = null,Object? savingAll = null,}) {
   return _then(_NoticesState(
 serverTime: null == serverTime ? _self.serverTime : serverTime // ignore: cast_nullable_to_non_nullable
 as DateTime,notices: null == notices ? _self._notices : notices // ignore: cast_nullable_to_non_nullable
-as List<Notice>,savingIds: null == savingIds ? _self._savingIds : savingIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,savingAll: null == savingAll ? _self.savingAll : savingAll // ignore: cast_nullable_to_non_nullable
+as List<Notice>,pending: null == pending ? _self._pending : pending // ignore: cast_nullable_to_non_nullable
+as Map<String, bool>,savingAll: null == savingAll ? _self.savingAll : savingAll // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

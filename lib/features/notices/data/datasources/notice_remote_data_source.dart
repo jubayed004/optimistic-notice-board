@@ -22,6 +22,10 @@ class NoticeRemoteDataSource {
     await _dio.post<void>('/notices/$id/read');
   }
 
+  Future<void> markAsUnread(String id) async {
+    await _dio.post<void>('/notices/$id/unread');
+  }
+
   /// Returns how many notices the server changed.
   Future<int> markAllAsRead() async {
     final response = await _dio.post<Map<String, dynamic>>('/notices/read-all');

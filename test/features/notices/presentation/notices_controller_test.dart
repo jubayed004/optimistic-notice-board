@@ -93,7 +93,7 @@ void main() {
       expect(await save, isNull);
       expect(isReadOnScreen('a'), isTrue);
       expect(
-        container.read(noticesControllerProvider).requireValue.savingIds,
+        container.read(noticesControllerProvider).requireValue.pending,
         isEmpty,
       );
     });
@@ -122,6 +122,54 @@ void main() {
     test('a notice that is already read sends nothing', () async {
       expect(await controller().markRead('c'), isNull);
       expect(repository.saveCalls, isEmpty);
+    });
+  });
+
+  group('markUnread (swipe) and Undo', () {
+    test('shows unread at once, and rolls back on failure', () async {
+      final save = controller().markUnread('c');
+      expect(isReadOnScreen('c'), isFalse);
+      expect(unread(), 3);
+
+      repository.fail();
+      expect(await save, Failure.server);
+      expect(isReadOnScreen('c'), isTrue);
+    });
+
+    test('an already unread notice sends nothing', () async {
+      expect(await controller().markUnread('a'), isNull);
+      expect(repository.unreadCalls, isEmpty);
+    });
+
+    test('Undo while the first save still runs ends where Undo says', () async {
+      final read = controller().markRead('a');
+      final undo = controller().markUnread('a');
+      expect(isReadOnScreen('a'), isFalse);
+
+      // The first save lands, but the newer Undo is still on its way: keep showing unread.
+      repository.succeed();
+      await read;
+      expect(isReadOnScreen('a'), isFalse);
+
+      repository.succeed();
+      await undo;
+      expect(isReadOnScreen('a'), isFalse);
+      expect(
+        container.read(noticesControllerProvider).requireValue.pending,
+        isEmpty,
+      );
+    });
+
+    test('a failed Undo leaves the first change in place', () async {
+      final read = controller().markRead('a');
+      final undo = controller().markUnread('a');
+
+      repository.succeed();
+      await read;
+      repository.fail();
+      expect(await undo, Failure.server);
+
+      expect(isReadOnScreen('a'), isTrue);
     });
   });
 

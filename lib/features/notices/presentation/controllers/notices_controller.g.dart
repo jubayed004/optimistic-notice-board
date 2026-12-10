@@ -45,7 +45,7 @@ final class NoticesControllerProvider
   NoticesController create() => NoticesController();
 }
 
-String _$noticesControllerHash() => r'62b08be0780153dd0f2b8c3a80c101d82cc4337f';
+String _$noticesControllerHash() => r'3cfc909f05e7703369daa7ac3d9bf575efd900b6';
 
 /// Loads the notices and saves reads, optimistically.
 ///

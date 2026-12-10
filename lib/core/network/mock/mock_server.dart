@@ -38,12 +38,18 @@ class MockServer {
   };
 
   /// `POST /notices/{id}/read`: `{ id, is_read: true }`, or null when there is no such notice.
-  Future<Map<String, dynamic>?> markRead(String id) async {
+  Future<Map<String, dynamic>?> markRead(String id) => _setRead(id, true);
+
+  /// `POST /notices/{id}/unread` (ours, for the swipe bonus; the brief's API has no way back):
+  /// `{ id, is_read: false }`, or null when there is no such notice.
+  Future<Map<String, dynamic>?> markUnread(String id) => _setRead(id, false);
+
+  Future<Map<String, dynamic>?> _setRead(String id, bool isRead) async {
     final notices = await _load();
     for (final notice in notices) {
       if (notice['id'] == id) {
-        notice['is_read'] = true;
-        return {'id': id, 'is_read': true};
+        notice['is_read'] = isRead;
+        return {'id': id, 'is_read': isRead};
       }
     }
     return null;

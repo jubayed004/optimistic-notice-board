@@ -111,4 +111,4 @@ final class VisibleNoticesProvider
   }
 }
 
-String _$visibleNoticesHash() => r'373e17730f18fddbf363748853f123482389aaa8';
+String _$visibleNoticesHash() => r'7669b4ddde7c6e2f4b7855bb65621db5e28d4fc7';

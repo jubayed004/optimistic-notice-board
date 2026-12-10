@@ -350,3 +350,24 @@ itself: each file, the key lines, and why they are written that way.
 category filter.
 
 ---
+
+### 33 — 2026-12-10 · Category filter committed
+
+> commit done
+
+("Commit done.")
+
+**Result:** Claude starts bonus 2: swipe a card to mark it read or unread, with Undo.
+
+---
+
+### 34 — 2026-12-10 · Go on with the attachment chip
+
+> koro
+
+("Do it.")
+
+**Result:** the swipe bonus was staged but not yet committed, so Claude asked for that commit
+before starting the attachment chip.
+
+---

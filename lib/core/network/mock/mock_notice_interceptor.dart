@@ -16,6 +16,9 @@ import 'mock_server.dart';
 /// | `GET /notices?filter=unread` | same, only `is_read: false`     |
 /// | `POST /notices/{id}/read`    | `200 { id, is_read: true }`     |
 /// | `POST /notices/read-all`     | `200 { updated }`               |
+/// | `POST /notices/{id}/unread`  | `200 { id, is_read: false }`    |
+///
+/// The last one is not in the brief's API; the swipe bonus needs a way back to unread.
 class MockNoticeInterceptor extends Interceptor {
   MockNoticeInterceptor({
     required this._server,
@@ -27,7 +30,7 @@ class MockNoticeInterceptor extends Interceptor {
   final DebugSwitches _switches;
   final Future<bool> Function() _isOnline;
 
-  static final _markReadPath = RegExp(r'^/notices/([^/]+)/read$');
+  static final _markPath = RegExp(r'^/notices/([^/]+)/(read|unread)$');
 
   @override
   Future<void> onRequest(
@@ -68,8 +71,11 @@ class MockNoticeInterceptor extends Interceptor {
       // body = _server.emptyList();
     } else if (isSave && path == '/notices/read-all') {
       body = await _server.markAllRead();
-    } else if (isSave && _markReadPath.hasMatch(path)) {
-      body = await _server.markRead(_markReadPath.firstMatch(path)!.group(1)!);
+    } else if (_markPath.firstMatch(path) case final match? when isSave) {
+      final id = match.group(1)!;
+      body = match.group(2) == 'read'
+          ? await _server.markRead(id)
+          : await _server.markUnread(id);
     } else {
       body = null;
     }

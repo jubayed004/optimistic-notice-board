@@ -13,7 +13,9 @@
     "newLabel": "নতুন",
     "unread": "অপঠিত",
     "read": "পঠিত",
-    "cardSemantics": "{status}। {title}। {time}, {category}"
+    "cardSemantics": "{status}। {title}। {time}, {category}",
+    "markRead": "পড়া হয়েছে চিহ্নিত করো",
+    "markUnread": "অপঠিত চিহ্নিত করো"
   },
   "filters": {
     "all": "সব",
@@ -52,7 +54,11 @@
     "markReadFailed": "পড়া হয়েছে চিহ্নিত করা যায়নি",
     "markAllReadFailed": "সব পড়া হয়েছে চিহ্নিত করা যায়নি",
     "retry": "আবার চেষ্টা",
-    "refreshFailed": "নোটিশ রিফ্রেশ করা যায়নি"
+    "refreshFailed": "নোটিশ রিফ্রেশ করা যায়নি",
+    "markedRead": "পড়া হয়েছে চিহ্নিত হলো",
+    "markedUnread": "অপঠিত চিহ্নিত হলো",
+    "markUnreadFailed": "অপঠিত চিহ্নিত করা যায়নি",
+    "undo": "ফিরিয়ে নাও"
   },
   "debug": {
     "title": "ডিবাগ সুইচ",
